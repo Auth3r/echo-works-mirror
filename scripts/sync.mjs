@@ -149,7 +149,60 @@ async function collectFiles(dir, baseDir = dir, acc = {}) {
   return acc;
 }
 
-async function main() {
+async function fetchAndValidateSupporters() {
+  const supportersRes = await fetchWithTimeout(`${ORIGIN_URL}/api/supporters`);
+  if (supportersRes.status !== 200) {
+    throw new Error(`Unexpected status ${supportersRes.status} for /api/supporters`);
+  }
+  const supportersData = await supportersRes.json();
+  if (
+    !supportersData ||
+    typeof supportersData !== 'object' ||
+    typeof supportersData.publishedAt !== 'string' ||
+    !supportersData.publishedAt.trim() ||
+    !Array.isArray(supportersData.supporters) ||
+    supportersData.supporters.length === 0
+  ) {
+    throw new Error('Invalid /api/supporters payload');
+  }
+  for (const entry of supportersData.supporters) {
+    if (
+      !entry ||
+      typeof entry.id !== 'string' ||
+      typeof entry.displayName !== 'string' ||
+      typeof entry.totalCents !== 'number'
+    ) {
+      throw new Error('Invalid supporter entry in /api/supporters');
+    }
+  }
+  return {
+    supportersData,
+    supportersPayload: `${JSON.stringify(supportersData)}\n`,
+  };
+}
+
+async function writeSupportersFiles(targetDir, supportersPayload) {
+  await writeTargetFile(path.join(targetDir, 'api', 'supporters.json'), supportersPayload);
+  await writeTargetFile(path.join(targetDir, 'api', 'supporters'), supportersPayload);
+}
+
+async function writeManifest(supportersData) {
+  const hashes = await collectFiles(DIST_DIR);
+  const sortedFiles = {};
+  for (const key of Object.keys(hashes).sort()) {
+    sortedFiles[key] = hashes[key];
+  }
+
+  const manifest = {
+    origin: ORIGIN_URL,
+    publishedAt: supportersData.publishedAt,
+    supporterCount: supportersData.supporters.length,
+    files: sortedFiles,
+  };
+  await fs.writeFile(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+}
+
+async function runFullCrawl() {
   await fs.rm(TMP_DIR, { recursive: true, force: true });
   await fs.mkdir(TMP_DIR, { recursive: true });
 
@@ -240,62 +293,38 @@ async function main() {
     }
   }
 
-  const supportersRes = await fetchWithTimeout(`${ORIGIN_URL}/api/supporters`);
-  if (supportersRes.status !== 200) {
-    throw new Error(`Unexpected status ${supportersRes.status} for /api/supporters`);
-  }
-  const supportersData = await supportersRes.json();
-  if (
-    !supportersData ||
-    typeof supportersData !== 'object' ||
-    typeof supportersData.publishedAt !== 'string' ||
-    !supportersData.publishedAt.trim() ||
-    !Array.isArray(supportersData.supporters) ||
-    supportersData.supporters.length === 0
-  ) {
-    throw new Error('Invalid /api/supporters payload');
-  }
-  for (const entry of supportersData.supporters) {
-    if (
-      !entry ||
-      typeof entry.id !== 'string' ||
-      typeof entry.displayName !== 'string' ||
-      typeof entry.totalCents !== 'number'
-    ) {
-      throw new Error('Invalid supporter entry in /api/supporters');
-    }
-  }
-
-  const supportersPayload = `${JSON.stringify(supportersData)}\n`;
-  await writeTargetFile(
-    path.join(TMP_DIR, 'api', 'supporters.json'),
-    supportersPayload
-  );
-  await writeTargetFile(
-    path.join(TMP_DIR, 'api', 'supporters'),
-    supportersPayload
-  );
+  const { supportersData, supportersPayload } = await fetchAndValidateSupporters();
+  await writeSupportersFiles(TMP_DIR, supportersPayload);
 
   await fs.rm(DIST_DIR, { recursive: true, force: true });
   await fs.rename(TMP_DIR, DIST_DIR);
-
-  const hashes = await collectFiles(DIST_DIR);
-  const sortedFiles = {};
-  for (const key of Object.keys(hashes).sort()) {
-    sortedFiles[key] = hashes[key];
-  }
-
-  const manifest = {
-    origin: ORIGIN_URL,
-    publishedAt: supportersData.publishedAt,
-    supporterCount: supportersData.supporters.length,
-    files: sortedFiles,
-  };
-  await fs.writeFile(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+  await writeManifest(supportersData);
 
   console.log(
     `Synced ${pageCount} HTML pages, ${assetCount} assets, ${supportersData.supporters.length} supporters (publishedAt=${supportersData.publishedAt}).`
   );
+}
+
+async function syncSupportersOnly() {
+  const stat = await fs.stat(DIST_DIR).catch(() => null);
+  if (!stat || !stat.isDirectory()) {
+    throw new Error('dist/ directory does not exist; run `node scripts/sync.mjs --full` first.');
+  }
+  const { supportersData, supportersPayload } = await fetchAndValidateSupporters();
+  await writeSupportersFiles(DIST_DIR, supportersPayload);
+  await writeManifest(supportersData);
+  console.log(
+    `Synced supporters only: ${supportersData.supporters.length} supporters (publishedAt=${supportersData.publishedAt}).`
+  );
+}
+
+async function main() {
+  const fullCrawl = process.argv.includes('--full');
+  if (fullCrawl) {
+    await runFullCrawl();
+  } else {
+    await syncSupportersOnly();
+  }
 }
 
 main().catch(async (error) => {
