@@ -7,6 +7,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const TMP_DIR = path.join(ROOT_DIR, 'dist.tmp');
+const EDGEONE_CONFIG_PATH = path.join(ROOT_DIR, 'edgeone.json');
 const MANIFEST_PATH = path.join(ROOT_DIR, 'sync-manifest.json');
 
 const ORIGIN_URL = (
@@ -198,13 +199,23 @@ async function main() {
           }
         }
       } else if (ext === '.js' || ext === '.mjs') {
-        const jsText = buffer.toString('utf8');
+        let jsText = buffer.toString('utf8');
+        if (webPath === '/app.mjs') {
+          jsText = jsText.replace(
+            /fetch\((["'])\/api\/supporters\1/g,
+            'fetch($1/api/supporters.json$1'
+          );
+        }
         for (const nextPath of extractJsPaths(jsText, webPath)) {
           if (!queued.has(nextPath)) {
             queued.add(nextPath);
             queue.push(nextPath);
           }
         }
+        const diskPath = resolveDiskPath(TMP_DIR, webPath, false);
+        await writeTargetFile(diskPath, jsText);
+        assetCount += 1;
+        continue;
       }
       const diskPath = resolveDiskPath(TMP_DIR, webPath, false);
       await writeTargetFile(diskPath, buffer);
@@ -244,9 +255,23 @@ async function main() {
     }
   }
 
+  const supportersPayload = `${JSON.stringify(supportersData)}\n`;
   await writeTargetFile(
     path.join(TMP_DIR, 'api', 'supporters.json'),
-    `${JSON.stringify(supportersData)}\n`
+    supportersPayload
+  );
+  await writeTargetFile(
+    path.join(TMP_DIR, 'api', 'supporters'),
+    supportersPayload
+  );
+
+  const rootEdgeone = JSON.parse(await fs.readFile(EDGEONE_CONFIG_PATH, 'utf8'));
+  const distEdgeone = {};
+  if (rootEdgeone.rewrites) distEdgeone.rewrites = rootEdgeone.rewrites;
+  if (rootEdgeone.headers) distEdgeone.headers = rootEdgeone.headers;
+  await writeTargetFile(
+    path.join(TMP_DIR, 'edgeone.json'),
+    `${JSON.stringify(distEdgeone, null, 2)}\n`
   );
 
   await fs.rm(DIST_DIR, { recursive: true, force: true });

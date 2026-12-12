@@ -18,7 +18,7 @@ $('supporter-search').addEventListener('input',event=>{query=event.target.value;
 $('previous-page').addEventListener('click',()=>{page--;render();});$('next-page').addEventListener('click',()=>{page++;render();});
 $('credits-button').addEventListener('click',()=>$('credits-dialog').showModal());document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>button.closest('dialog').close()));
 try{
-  const response=await fetch('/api/supporters',{cache:'no-store'});if(!response.ok)throw new Error('Unavailable');const data=await response.json();published=Boolean(data.publishedAt);records=data.supporters.map((record,index)=>({...record,rank:index+1}));
+  const response=await fetch('/api/supporters.json',{cache:'no-store'});if(!response.ok)throw new Error('Unavailable');const data=await response.json();published=Boolean(data.publishedAt);records=data.supporters.map((record,index)=>({...record,rank:index+1}));
   $('published-date').textContent=published?`更新于 ${new Date(data.publishedAt).toLocaleDateString('zh-CN')}`:'名单整理中';
 }catch{loadFailed=true;$('published-date').textContent='暂时无法读取';}
 render();

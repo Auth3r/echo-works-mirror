@@ -63,7 +63,10 @@ async function main() {
     'resources/index.html',
     'projects/tfd-offline/index.html',
     'support/index.html',
+    'api/supporters',
     'api/supporters.json',
+    'app.mjs',
+    'edgeone.json',
   ];
   for (const rel of requiredFiles) {
     const full = path.join(DIST_DIR, rel);
@@ -72,9 +75,13 @@ async function main() {
     }
   }
 
-  const supporters = JSON.parse(
-    await fs.readFile(path.join(DIST_DIR, 'api', 'supporters.json'), 'utf8')
-  );
+  const supportersJsonRaw = await fs.readFile(path.join(DIST_DIR, 'api', 'supporters.json'), 'utf8');
+  const supportersDirectRaw = await fs.readFile(path.join(DIST_DIR, 'api', 'supporters'), 'utf8');
+  if (supportersJsonRaw !== supportersDirectRaw) {
+    throw new Error('dist/api/supporters and dist/api/supporters.json differ');
+  }
+
+  const supporters = JSON.parse(supportersJsonRaw);
   if (
     typeof supporters.publishedAt !== 'string' ||
     !supporters.publishedAt.trim() ||
@@ -82,6 +89,16 @@ async function main() {
     supporters.supporters.length === 0
   ) {
     throw new Error('dist/api/supporters.json failed schema verification');
+  }
+
+  const distEdgeone = JSON.parse(await fs.readFile(path.join(DIST_DIR, 'edgeone.json'), 'utf8'));
+  if (!distEdgeone || typeof distEdgeone !== 'object') {
+    throw new Error('dist/edgeone.json is invalid');
+  }
+
+  const appMjs = await fs.readFile(path.join(DIST_DIR, 'app.mjs'), 'utf8');
+  if (!appMjs.includes('/api/supporters.json')) {
+    throw new Error('dist/app.mjs must fetch /api/supporters.json');
   }
 
   const allFiles = await listDistFiles(DIST_DIR);
@@ -117,7 +134,12 @@ async function main() {
     throw new Error('dist/support/index.html still contains relative /admin/sponsors link');
   }
 
-  const assetCount = allFiles.length - htmlFiles.length - 1; // exclude api/supporters.json
+  const specialFiles = new Set(['api/supporters', 'api/supporters.json', 'edgeone.json']);
+  const assetCount = allFiles.filter((file) => {
+    if (file.endsWith('.html')) return false;
+    const rel = path.relative(DIST_DIR, file).split(path.sep).join('/');
+    return !specialFiles.has(rel);
+  }).length;
   console.log(
     `Verified OK: ${htmlFiles.length} HTML pages, ${assetCount} assets, ${supporters.supporters.length} supporters (publishedAt=${supporters.publishedAt}).`
   );
