@@ -102,6 +102,26 @@ async function main() {
   }
 
   const allFiles = await listDistFiles(DIST_DIR);
+  const distHeaderMap = new Map(
+    (Array.isArray(distEdgeone.headers) ? distEdgeone.headers : []).map((rule) => [
+      rule?.source,
+      Array.isArray(rule?.headers) ? rule.headers : [],
+    ])
+  );
+  for (const file of allFiles) {
+    if (!file.endsWith('.mjs')) continue;
+    const rel = path.relative(DIST_DIR, file).split(path.sep).join('/');
+    const headerRules = distHeaderMap.get(`/${rel}`) || [];
+    const hasJsMime = headerRules.some(
+      (h) =>
+        String(h?.key || '').toLowerCase() === 'content-type' &&
+        String(h?.value || '').toLowerCase().includes('text/javascript')
+    );
+    if (!hasJsMime) {
+      throw new Error(`dist/edgeone.json missing text/javascript Content-Type header for /${rel}`);
+    }
+  }
+
   const htmlFiles = allFiles.filter((file) => file.endsWith('.html'));
   const linkRegex = /(?:href|src)=(["'])(\/[^"']*)\1/gi;
 

@@ -268,7 +268,28 @@ async function main() {
   const rootEdgeone = JSON.parse(await fs.readFile(EDGEONE_CONFIG_PATH, 'utf8'));
   const distEdgeone = {};
   if (rootEdgeone.rewrites) distEdgeone.rewrites = rootEdgeone.rewrites;
-  if (rootEdgeone.headers) distEdgeone.headers = rootEdgeone.headers;
+  const headers = Array.isArray(rootEdgeone.headers)
+    ? rootEdgeone.headers.map((entry) => ({
+        ...entry,
+        headers: [...(entry.headers || [])],
+      }))
+    : [];
+  const existingSources = new Set(headers.map((entry) => entry?.source));
+  const tmpHashes = await collectFiles(TMP_DIR);
+  const mjsFiles = Object.keys(tmpHashes)
+    .filter((rel) => rel.endsWith('.mjs'))
+    .sort();
+  for (const rel of mjsFiles) {
+    const source = `/${rel}`;
+    if (!existingSources.has(source)) {
+      headers.push({
+        source,
+        headers: [{ key: 'Content-Type', value: 'text/javascript; charset=utf-8' }],
+      });
+      existingSources.add(source);
+    }
+  }
+  if (headers.length > 0) distEdgeone.headers = headers;
   await writeTargetFile(
     path.join(TMP_DIR, 'edgeone.json'),
     `${JSON.stringify(distEdgeone, null, 2)}\n`
