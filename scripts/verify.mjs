@@ -47,15 +47,15 @@ async function resolvesInDist(webPath, rewriteMap) {
 
 async function main() {
   const edgeoneConfig = JSON.parse(await fs.readFile(EDGEONE_CONFIG_PATH, 'utf8'));
+  if (!edgeoneConfig || typeof edgeoneConfig !== 'object') {
+    throw new Error('edgeone.json is invalid');
+  }
   const rewrites = Array.isArray(edgeoneConfig.rewrites) ? edgeoneConfig.rewrites : [];
   const rewriteMap = new Map();
   for (const rule of rewrites) {
     if (rule?.source && rule?.destination) {
       rewriteMap.set(rule.source, rule.destination);
     }
-  }
-  if (rewriteMap.get('/api/supporters') !== '/api/supporters.json') {
-    throw new Error('edgeone.json missing /api/supporters -> /api/supporters.json rewrite');
   }
 
   const requiredFiles = [
@@ -65,8 +65,8 @@ async function main() {
     'support/index.html',
     'api/supporters',
     'api/supporters.json',
-    'app.mjs',
-    'edgeone.json',
+    'app.js',
+    'support-model.js',
   ];
   for (const rel of requiredFiles) {
     const full = path.join(DIST_DIR, rel);
@@ -91,35 +91,21 @@ async function main() {
     throw new Error('dist/api/supporters.json failed schema verification');
   }
 
-  const distEdgeone = JSON.parse(await fs.readFile(path.join(DIST_DIR, 'edgeone.json'), 'utf8'));
-  if (!distEdgeone || typeof distEdgeone !== 'object') {
-    throw new Error('dist/edgeone.json is invalid');
+  const appJs = await fs.readFile(path.join(DIST_DIR, 'app.js'), 'utf8');
+  if (!appJs.includes('/api/supporters.json')) {
+    throw new Error('dist/app.js must fetch /api/supporters.json');
   }
-
-  const appMjs = await fs.readFile(path.join(DIST_DIR, 'app.mjs'), 'utf8');
-  if (!appMjs.includes('/api/supporters.json')) {
-    throw new Error('dist/app.mjs must fetch /api/supporters.json');
+  if (!appJs.includes('./support-model.js')) {
+    throw new Error('dist/app.js must import ./support-model.js');
+  }
+  if (/\.mjs\b/.test(appJs)) {
+    throw new Error('dist/app.js still references .mjs');
   }
 
   const allFiles = await listDistFiles(DIST_DIR);
-  const distHeaderMap = new Map(
-    (Array.isArray(distEdgeone.headers) ? distEdgeone.headers : []).map((rule) => [
-      rule?.source,
-      Array.isArray(rule?.headers) ? rule.headers : [],
-    ])
-  );
-  for (const file of allFiles) {
-    if (!file.endsWith('.mjs')) continue;
-    const rel = path.relative(DIST_DIR, file).split(path.sep).join('/');
-    const headerRules = distHeaderMap.get(`/${rel}`) || [];
-    const hasJsMime = headerRules.some(
-      (h) =>
-        String(h?.key || '').toLowerCase() === 'content-type' &&
-        String(h?.value || '').toLowerCase().includes('text/javascript')
-    );
-    if (!hasJsMime) {
-      throw new Error(`dist/edgeone.json missing text/javascript Content-Type header for /${rel}`);
-    }
+  const leftoverMjs = allFiles.filter((file) => file.endsWith('.mjs'));
+  if (leftoverMjs.length > 0) {
+    throw new Error(`Unexpected .mjs files in dist/: ${leftoverMjs.join(', ')}`);
   }
 
   const htmlFiles = allFiles.filter((file) => file.endsWith('.html'));
@@ -154,7 +140,7 @@ async function main() {
     throw new Error('dist/support/index.html still contains relative /admin/sponsors link');
   }
 
-  const specialFiles = new Set(['api/supporters', 'api/supporters.json', 'edgeone.json']);
+  const specialFiles = new Set(['api/supporters', 'api/supporters.json']);
   const assetCount = allFiles.filter((file) => {
     if (file.endsWith('.html')) return false;
     const rel = path.relative(DIST_DIR, file).split(path.sep).join('/');

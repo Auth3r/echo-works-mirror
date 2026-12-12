@@ -1,11 +1,5 @@
 {
   "outputDirectory": "dist",
-  "rewrites": [
-    {
-      "source": "/api/supporters",
-      "destination": "/api/supporters.json"
-    }
-  ],
   "headers": [
     {
       "source": "/*",

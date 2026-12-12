@@ -1,4 +1,4 @@
-import {PAGE_SIZE,pageOf,formatMoney} from './support-model.mjs';
+import {PAGE_SIZE,pageOf,formatMoney} from './support-model.js';
 const $=id=>document.getElementById(id);
 let records=[],page=1,query='',published=false,loadFailed=false;
 function render(){

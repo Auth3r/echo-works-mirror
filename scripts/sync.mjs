@@ -7,7 +7,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const TMP_DIR = path.join(ROOT_DIR, 'dist.tmp');
-const EDGEONE_CONFIG_PATH = path.join(ROOT_DIR, 'edgeone.json');
 const MANIFEST_PATH = path.join(ROOT_DIR, 'sync-manifest.json');
 
 const ORIGIN_URL = (
@@ -41,6 +40,10 @@ function isExcluded(webPath) {
   return EXCLUDED_PREFIXES.some(
     (prefix) => webPath === prefix || webPath.startsWith(`${prefix}/`)
   );
+}
+
+function mirrorWebPath(webPath) {
+  return webPath.endsWith('.mjs') ? `${webPath.slice(0, -4)}.js` : webPath;
 }
 
 function resolveDiskPath(baseDir, webPath, isHtml) {
@@ -184,8 +187,12 @@ async function main() {
           queue.push(nextPath);
         }
       }
+      const rewrittenHtml = cleanedHtml.replace(
+        /((?:href|src)=["']\/[^"'#?]+)\.mjs([?#][^"']*)?(["'])/gi,
+        '$1.js$2$3'
+      );
       const diskPath = resolveDiskPath(TMP_DIR, webPath, true);
-      await writeTargetFile(diskPath, cleanedHtml);
+      await writeTargetFile(diskPath, rewrittenHtml);
       fetchedHtmlRoutes.add(webPath);
       pageCount += 1;
     } else {
@@ -200,19 +207,23 @@ async function main() {
         }
       } else if (ext === '.js' || ext === '.mjs') {
         let jsText = buffer.toString('utf8');
-        if (webPath === '/app.mjs') {
-          jsText = jsText.replace(
-            /fetch\((["'])\/api\/supporters\1/g,
-            'fetch($1/api/supporters.json$1'
-          );
-        }
         for (const nextPath of extractJsPaths(jsText, webPath)) {
           if (!queued.has(nextPath)) {
             queued.add(nextPath);
             queue.push(nextPath);
           }
         }
-        const diskPath = resolveDiskPath(TMP_DIR, webPath, false);
+        jsText = jsText.replace(
+          /(\bfrom\s+["'](?:\.\/|\.\.\/|\/)[^"'#?]+)\.mjs(["'])/g,
+          '$1.js$2'
+        );
+        if (webPath === '/app.mjs') {
+          jsText = jsText.replace(
+            /fetch\((["'])\/api\/supporters\1/g,
+            'fetch($1/api/supporters.json$1'
+          );
+        }
+        const diskPath = resolveDiskPath(TMP_DIR, mirrorWebPath(webPath), false);
         await writeTargetFile(diskPath, jsText);
         assetCount += 1;
         continue;
@@ -263,36 +274,6 @@ async function main() {
   await writeTargetFile(
     path.join(TMP_DIR, 'api', 'supporters'),
     supportersPayload
-  );
-
-  const rootEdgeone = JSON.parse(await fs.readFile(EDGEONE_CONFIG_PATH, 'utf8'));
-  const distEdgeone = {};
-  if (rootEdgeone.rewrites) distEdgeone.rewrites = rootEdgeone.rewrites;
-  const headers = Array.isArray(rootEdgeone.headers)
-    ? rootEdgeone.headers.map((entry) => ({
-        ...entry,
-        headers: [...(entry.headers || [])],
-      }))
-    : [];
-  const existingSources = new Set(headers.map((entry) => entry?.source));
-  const tmpHashes = await collectFiles(TMP_DIR);
-  const mjsFiles = Object.keys(tmpHashes)
-    .filter((rel) => rel.endsWith('.mjs'))
-    .sort();
-  for (const rel of mjsFiles) {
-    const source = `/${rel}`;
-    if (!existingSources.has(source)) {
-      headers.push({
-        source,
-        headers: [{ key: 'Content-Type', value: 'text/javascript; charset=utf-8' }],
-      });
-      existingSources.add(source);
-    }
-  }
-  if (headers.length > 0) distEdgeone.headers = headers;
-  await writeTargetFile(
-    path.join(TMP_DIR, 'edgeone.json'),
-    `${JSON.stringify(distEdgeone, null, 2)}\n`
   );
 
   await fs.rm(DIST_DIR, { recursive: true, force: true });
