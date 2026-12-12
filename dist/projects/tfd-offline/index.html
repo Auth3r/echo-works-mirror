@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN" class="project-document">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="TFD Offline 0.6.2 版本说明、完整包与更新包下载，以及安装、存档和常见问题指南。">
+  <title>TFD Offline · 版本说明与下载 — Echo Works</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/project.css">
+  <script type="module" src="/project.mjs"></script>
+  <link rel="stylesheet" href="/motion.css">
+  <script type="module" src="/motion.mjs"></script>
+</head>
+<body id="top" class="project-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="/" aria-label="Echo Works 首页"><span class="wordmark-symbol" aria-hidden="true"><b></b><b></b><b></b></span><span>ECHO <strong>WORKS</strong></span></a>
+      <nav aria-label="主导航"><a href="/">首页</a><a href="/#projects">项目</a><a href="/resources/">资源目录</a></nav>
+      <a class="login-button project-support-link" href="/support/">支持与鸣谢</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="project-hero" aria-labelledby="project-title">
+      <div class="project-hero-art"><img src="/assets/tfd-bunny.jpg" alt="TFD Offline 项目画面：邦妮" width="2560" height="1440" fetchpriority="high"></div>
+      <div class="container project-hero-content">
+        <nav class="breadcrumbs" aria-label="当前位置"><a href="/resources/">资源目录</a><span aria-hidden="true">/</span><span>TFD Offline</span></nav>
+        <p class="project-byline">第一后裔 · 玩家离线项目</p>
+        <h1 id="project-title">TFD <span>Offline</span></h1>
+        <p class="project-hero-statement">让喜欢的游戏，多一种继续游玩的方式。</p>
+        <p class="project-hero-note">公开版本免费分享 · 持续维护中</p>
+      </div>
+    </section>
+
+    <nav class="project-section-nav" aria-label="TFD 页面导航"><div class="container"><a href="#download">下载</a><a href="#release-notes">版本说明</a><a href="#guide">使用指南</a><a href="#faq">常见问题</a></div></nav>
+
+    <div class="container project-content">
+      <section id="download" class="project-section download-section" aria-labelledby="download-title">
+        <div class="project-section-heading"><div><h2 id="download-title">下载 TFD Offline</h2><p><strong>v0.6.2 稳定版</strong><span class="metadata-separator">·</span>Build 20261205.5<span class="metadata-separator">·</span>发布于 2026.12.05</p></div><a class="text-link" href="https://github.com/Auth3r/TFD-offline/releases/tag/v0.6.2" target="_blank" rel="noopener noreferrer">GitHub 发布页</a></div>
+        <div class="download-layout">
+          <div class="package-grid">
+            <article class="download-package">
+              <h3>首次安装</h3><p>下载完整包，解压到新目录。</p>
+              <p class="package-filename">TFD-Offline-773919-v0.6.2.zip</p>
+              <a class="button button-red" href="https://github.com/Auth3r/TFD-offline/releases/download/v0.6.2/TFD-Offline-773919-v0.6.2.zip" data-release-asset="full">下载完整包 <span>138.5 MB</span></a>
+              <p class="package-help">完整安装包不用于“导入更新”。</p>
+            </article>
+            <article class="download-package">
+              <h3>已有安装</h3><p>优先使用启动器内的版本管理更新。</p>
+              <p class="package-filename">program-update.zip</p>
+              <a class="button button-outline" href="https://github.com/Auth3r/TFD-offline/releases/download/v0.6.2/program-update.zip" data-release-asset="update">下载更新包 <span>78.5 MB</span></a>
+              <p class="package-help">本地导入时直接选 ZIP，无需解压。</p>
+            </article>
+          </div>
+          <aside class="compatibility" aria-labelledby="compatibility-title">
+            <h3 id="compatibility-title">适配范围</h3>
+            <dl><div><dt>运行平台</dt><dd>Windows x64</dd></div><div><dt>游戏客户端</dt><dd>1.4.10.773919</dd></div><div><dt>Steam Build</dt><dd>26892955</dd></div></dl>
+            <p>下载仅含离线程序。游戏本体请从 Steam 正版渠道获取，并保留适配版本的独立副本。</p>
+          </aside>
+        </div>
+        <div class="download-extras"><p>GitHub 下载不方便？<a class="text-link" href="https://www.bilibili.com/opus/1276672169722511494" target="_blank" rel="noopener noreferrer">查看下载专栏与网盘渠道</a><span class="download-mirror-note">网盘版本以实际文件名为准。</span></p><a class="text-link" href="https://github.com/Auth3r/TFD-offline/releases/download/v0.6.2/SHA256SUMS">文件校验值</a></div>
+      </section>
+
+      <section id="release-notes" class="project-section" aria-labelledby="release-notes-title">
+        <div class="project-section-heading"><div><h2 id="release-notes-title">这个版本改了什么</h2><p>0.6.2 主要完善程序更新兼容与回退。</p></div></div>
+        <div class="release-columns">
+          <div><h3>本次更新</h3><ul><li>改善旧版启动器升级的兼容性，支持补齐缺失的程序文件。</li><li>更新前备份实际旧文件，程序回退时恢复对应内容。</li><li>0.6.1 用户可直接导入本版更新包，无需额外修复工具。</li></ul></div>
+          <div><h3>仍需留意</h3><ul><li>本版沿用 0.6.1 后台，未新增游戏内玩法验收。</li><li>部分重复任务目标的编号或字母显示仍可能异常；多人模块保持禁用。</li><li>程序更新或回退不会回滚个人账号、存档、配置或缓存。</li></ul></div>
+        </div>
+        <p class="project-source-note">具体改动与验证范围见 <a class="text-link" href="https://github.com/Auth3r/TFD-offline/releases/tag/v0.6.2" target="_blank" rel="noopener noreferrer">0.6.2 发布说明</a> 和 <a class="text-link" href="https://github.com/Auth3r/TFD-offline/blob/v0.6.2/CHANGELOG.md" target="_blank" rel="noopener noreferrer">对应版本更新日志</a>。<a class="text-link" href="https://github.com/Auth3r/TFD-offline/releases" target="_blank" rel="noopener noreferrer">查看其他版本</a></p>
+      </section>
+
+      <section id="guide" class="project-section guide-section" aria-labelledby="guide-title">
+        <div class="project-section-heading"><div><h2 id="guide-title">安装与使用指南</h2><p>适用于启动器 0.6.2 · 整理于 2026.12.09</p></div><a class="text-link" href="https://docs.qq.com/doc/DVmZRQXFkSmhXUUxV" target="_blank" rel="noopener noreferrer">阅读腾讯文档原文</a></div>
+        <div class="guide-layout">
+          <nav class="guide-toc" aria-label="使用指南目录"><a href="#install">首次安装与启动</a><a href="#update">更新与程序回退</a><a href="#saves">旧存档与备份</a><a href="#faq">常见问题</a><a href="#feedback">反馈问题</a></nav>
+          <div class="guide-body">
+            <section id="install" class="guide-chapter" aria-labelledby="install-title">
+              <h3 id="install-title">首次安装与启动</h3>
+              <ol><li>准备从 Steam 获取的适配游戏副本，并与官服环境分开使用。官方客户端更新后，离线程序可能需要重新适配。</li><li>下载上方<strong>完整包</strong>，解压到新目录后打开启动器。GitHub 的 Source code 源码包和程序更新包不能代替完整安装包。</li><li>在启动器“设置”中选择自己的游戏程序和存档目录，完成运行前检查。M1 路径指向：<code class="path-code">The First Descendant\M1\Binaries\Win64\M1-Win64-Shipping.exe</code></li><li>返回“开始游戏”启动。角色创建与选择沿用游戏内流程；已有旧存档的玩家先看下方导入说明。</li></ol>
+            </section>
+            <section id="update" class="guide-chapter" aria-labelledby="update-title">
+              <h3 id="update-title">更新与程序回退</h3>
+              <p><strong>在线更新：</strong>打开“版本管理”（经典界面为“版本更新”），选择稳定渠道，检查、下载并安装，完成后重新打开启动器。</p>
+              <p><strong>本地导入：</strong>下载对应版本的 <code>program-update.zip</code>，在版本管理中选择“导入本地更新包”，直接选择 ZIP 文件。已有 0.6.1 可直接导入 0.6.2 更新包。</p>
+              <div class="guide-note"><p>升级前先备份自己的存档。安装前正常退出游戏，并确认本局后台已结束；运行中可以下载，安装需等待退出。</p><p><strong>退回旧程序，不等于恢复旧存档。</strong>程序回退不会恢复个人进度。</p></div>
+            </section>
+            <section id="saves" class="guide-chapter" aria-labelledby="saves-title">
+              <h3 id="saves-title">旧存档导入、备份与恢复</h3>
+              <h4>导入旧存档</h4>
+              <ol><li>保留原存档备份，并退出游戏及相关后台。</li><li>打开“存档管理 → 导入旧存档”，选择本人旧存档中的 <code>characters.sqlite3</code> 文件。</li><li>核对预览中的角色昵称、等级和进度，确认无误后再导入。</li></ol>
+              <p>新版使用独立副本导入，保留原文件，无需选择整个旧账号目录。当前支持数据库格式 22、23；提示格式不支持时，保留原文件并反馈。</p>
+              <h4>备份与恢复</h4>
+              <p>从“存档管理”打开当前存档位置。退出游戏及相关后台后，将整个存档目录另存一份，建议标注日期和启动器版本。恢复前先另存当前存档，再使用已有备份。</p>
+              <p>请勿在游戏或后台仍在写入时复制或还原。自行修改游戏数值引起的坏档或异常不提供修复支持；有修改前备份的，可先尝试恢复。</p>
+              <h4>修改昵称</h4><p>0.6.2 可在存档管理中直接编辑游戏昵称，支持中文与表情，保存前自动备份。游戏运行或同档操作占用时，先退出相关操作。</p>
+            </section>
+            <section id="faq" class="guide-chapter" aria-labelledby="faq-title">
+              <h3 id="faq-title">常见问题</h3>
+              <div class="project-faq">
+                <details><summary>无法启动，或提示版本不匹配<span aria-hidden="true">+</span></summary><div><p>先确认使用完整安装包、M1 路径正确，并核对本页列出的客户端版本。保留运行前检查的具体提示，按提示处理后再尝试。</p></div></details>
+                <details><summary>下载或更新长时间没有进度<span aria-hidden="true">+</span></summary><div><p>先确认能否访问 GitHub Releases，并保留超时或失败提示。在线更新失败时，可下载对应版本的更新包，再通过版本管理本地导入。</p><p>仍失败时，请说明停在哪一步、界面显示了什么，以及已尝试的方法。</p></div></details>
+                <details><summary>为什么没有新版界面？<span aria-hidden="true">+</span></summary><div><p>在“设置 → 界面”选择新版或经典样式。缺少 WebView2 Runtime 时，启动器会回退到经典界面。</p></div></details>
+                <details><summary>后续公告和已知问题在哪里看？<span aria-hidden="true">+</span></summary><div><p>后续版本公告、已知问题和后续开发进展集中在 <a class="text-link" href="https://in.fanbook.cn/ghKGXVFr" target="_blank" rel="noopener noreferrer">Fanbook 社区</a> 发布；正式发行文件与版本记录也可在 GitHub Releases 查阅。</p></div></details>
+              </div>
+            </section>
+            <section id="feedback" class="guide-chapter" aria-labelledby="feedback-title">
+              <h3 id="feedback-title">反馈问题</h3><p>先查阅说明和社区已知问题。仍未解决时，在 Fanbook 单独提问，并附上版本、出现问题的步骤、完整报错截图与相关日志。发布前遮住无关个人信息。</p>
+              <pre class="feedback-template" id="feedback-template">启动器版本：
+游戏客户端版本：
+问题出现在哪一步、具体发生了什么：
+出现问题前的操作或近期改动：
+完整报错原文或截图：
+已尝试的方法及每次结果：
+附件：完整截图、相关运行日志。</pre>
+              <div class="feedback-actions"><button class="button button-outline" id="copy-feedback" type="button">复制反馈模板</button><a class="text-link" href="https://in.fanbook.cn/ghKGXVFr" target="_blank" rel="noopener noreferrer">前往 Fanbook 社区</a></div><p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+              <p class="project-source-note">GM 工具及其他非官方修改工具不属于项目维护和教学范围。支持范围与社区规则详见 <a class="text-link" href="https://docs.qq.com/doc/DVmZRQXFkSmhXUUxV" target="_blank" rel="noopener noreferrer">使用说明原文</a>。</p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-about" aria-labelledby="about-title"><div><h2 id="about-title">关于这个项目</h2><p>我在已有源码与社区贡献的基础上，继续修复问题、完善体验并整理使用说明。</p><p class="project-credits">原始源码：呵 · 维护：狗屁王 · 贡献：星⭐空、~</p><p class="project-source-note">玩家项目，与游戏官方无关。公开版本免费分享，禁止未经授权的商业转售、收费分发或捆绑收费。</p></div><a class="button button-outline" href="/support/">支持与鸣谢</a></section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><div><a class="wordmark footer-wordmark" href="/">ECHO <strong>WORKS</strong></a><p>复活与创新。</p></div><div class="footer-links"><a class="text-link" href="/">首页</a><a class="text-link" href="/resources/">资源目录</a><a class="text-link" href="https://github.com/Auth3r/TFD-offline" target="_blank" rel="noopener noreferrer">项目仓库</a><a class="text-link" href="#top">返回顶部</a></div></div></footer>
+</body>
+</html>
