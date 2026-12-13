@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="Support Echo Works development and view the supporter hall of thanks.">
+  <title>Support &amp; Credits — Echo Works</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="zh-CN" href="https://echoworks.fun/support/">
+  <link rel="alternate" hreflang="en" href="https://echoworks.fun/en/support/">
+  <link rel="alternate" hreflang="x-default" href="https://echoworks.fun/support/">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+  <link rel="stylesheet" href="/motion.css">
+  <script type="module" src="/motion.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="/en/" aria-label="Echo Works Home"><span class="wordmark-symbol" aria-hidden="true"><b></b><b></b><b></b></span><span>ECHO <strong>WORKS</strong></span></a>
+      <nav aria-label="Page navigation">
+        <a href="/en/">Home</a>
+        <a href="#support" class="nav-active" aria-current="page">Support &amp; Credits</a>
+        <a href="#supporters">Supporters</a>
+      </nav>
+      <div class="header-actions"><a class="login-button" href="https://in.fanbook.cn/ghKGXVFr" target="_blank" rel="noopener noreferrer">Community</a><a class="lang-switch" href="/support/" lang="zh-CN" hreflang="zh-CN" aria-label="切换中文">中文</a></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="overview" aria-labelledby="page-title">
+      <div class="hero-atmosphere" aria-hidden="true"></div>
+      <div class="hero-art"><img src="/assets/tfd-bunny.jpg" alt="TFD Offline hero visual: Bunny from The First Descendant" width="2560" height="1440" fetchpriority="high"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="hero-overline"><span aria-hidden="true"></span>FOR THE LOVE OF IT.</p>
+        <h1 id="page-title">Support <span>&amp; Credits</span></h1>
+        <p class="hero-statement">Give the games we love<br>another way to keep running.</p>
+        <p class="hero-description">Right now, I’m focused on maintaining TFD Offline—fixing issues, improving compatibility, and exploring new tools. Your support helps keep that work going.</p>
+        <div class="hero-actions"><a class="button button-red" href="#support">Choose a Channel</a><a class="text-link" href="#supporters">View Supporters</a></div>
+        <p class="voluntary-note">Public releases are free<span aria-hidden="true"> / </span>Support is completely voluntary.</p>
+      </div>
+      <div class="hero-caption">CURRENT FOCUS <span>TFD OFFLINE</span></div>
+    </section>
+
+    <div class="container page-content">
+      <section id="support" class="support-section" aria-labelledby="support-title">
+        <div class="section-heading"><div><h2 id="support-title">Support Echo Works</h2><p>Pick whichever platform works best for you—every contribution helps keep these projects alive.</p></div><span class="section-caption">Thank you for every bit of support.</span></div>
+        <article class="channel channel-featured">
+          <div class="channel-body"><p class="channel-eyebrow">KO-FI</p><h3>Buy Me a Coffee</h3><p>For international supporters, Ko-fi is the easiest way to back ongoing development and maintenance using cards or PayPal.</p><a class="button button-red" href="https://ko-fi.com/auth3r" target="_blank" rel="noopener noreferrer">Support on Ko-fi</a></div>
+          <div class="featured-note"><span class="featured-rule" aria-hidden="true"></span><p>Bring shelved games<br>back to life,<br>and build new ideas<br>step by step.</p><span class="featured-signature">ECHO WORKS</span></div>
+        </article>
+        <div class="channel-grid">
+          <article class="channel"><div class="channel-body"><p class="channel-eyebrow">AFDIAN · 爱发电</p><h3>China Support Channel</h3><p>If you use Alipay or WeChat Pay, you can also support ongoing development through Afdian.</p><a class="button button-outline" href="https://afdian.com/a/GPWUP" target="_blank" rel="noopener noreferrer">Support on Afdian</a></div></article>
+          <article class="channel"><div class="channel-body"><p class="channel-eyebrow">PAST SUPPORT IS REMEMBERED</p><h3>Verify or Update Your Entry</h3><p>Supported via QQ/WeChat before, or want to make your name public, fully anonymous, or merge records? Message me in the community.</p><a class="button button-outline" href="https://in.fanbook.cn/ghKGXVFr" target="_blank" rel="noopener noreferrer">Contact in Community</a></div></article>
+        </div>
+      </section>
+
+      <section id="supporters" class="supporters-section" aria-labelledby="supporters-title">
+        <div class="section-heading supporters-heading"><div><p class="small-overline">THANK YOU TO EVERY SUPPORTER</p><h2 id="supporters-title">Every contribution stays on the list.</h2><p>Ranked by cumulative historical support across all channels, regardless of amount.</p></div></div>
+        <div class="ledger-toolbar">
+          <div class="ledger-mode"><span class="mode-marker" aria-hidden="true"></span>All-Time Total<span class="data-badge" id="published-date">Loading</span></div>
+          <div class="ledger-actions"><label class="search-label"><span class="sr-only">Search display name or ID</span><input type="search" id="supporter-search" placeholder="Search name or ID" autocomplete="off" maxlength="80"></label></div>
+        </div>
+        <div class="ledger" aria-label="All-time supporter leaderboard">
+          <table><caption class="sr-only">Supporters ranked by cumulative historical amount; other currencies are converted and recorded in CNY after verification.</caption><thead><tr><th scope="col" class="rank-col">Rank</th><th scope="col">Supporter</th><th scope="col" class="amount-col">All-Time Total <span> / CNY</span></th></tr></thead><tbody id="supporter-rows"></tbody></table>
+          <div class="empty-state" id="empty-state" hidden><p>No matching display name or ID found.</p><button class="text-link" id="empty-reset" type="button">Show Full List</button></div>
+        </div>
+        <div class="ledger-bottom"><p id="result-summary" aria-live="polite"></p><div class="pagination" aria-label="List pagination"><button type="button" id="previous-page">Previous</button><span id="page-number" class="page-number" aria-live="polite"></span><button type="button" id="next-page">Next</button></div></div>
+        <div class="ledger-explanation"><p>Nicknames are partially masked by default. Want to show your full name, stay completely anonymous, or fix a missing entry? Reach out in the community.</p><a class="text-link" href="https://in.fanbook.cn/ghKGXVFr" target="_blank" rel="noopener noreferrer">Supported before, but can’t find yourself?</a></div>
+      </section>
+
+      <section class="questions" aria-labelledby="questions-title"><h2 id="questions-title">Questions You Might Have</h2><div class="question-list">
+        <details><summary>Do I need to donate to download public releases?<span aria-hidden="true">+</span></summary><p>No. All public versions are shared free of charge. Support is completely voluntary.</p></details>
+        <details><summary>Why are supporter names masked by default?<span aria-hidden="true">+</span></summary><p>Everyone has different privacy preferences, so only partial characters are shown by default. After verification in the community, you can switch to your full public name or complete anonymity anytime without affecting your cumulative total.</p></details>
+        <details><summary>Can support across different platforms be combined?<span aria-hidden="true">+</span></summary><p>Yes—once ownership is verified, past support across channels (including Ko-fi, Afdian, and earlier channels) can be merged under one supporter record.</p></details>
+      </div></section>
+      <div class="closing-note"><span class="closing-line" aria-hidden="true"></span><p>Thank you for helping keep the projects we love alive.</p></div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><div><a class="wordmark footer-wordmark" href="/en/">ECHO <strong>WORKS</strong></a><p>Revival &amp; Innovation.</p></div><div class="footer-links"><a class="text-link" href="/en/">Home</a><button type="button" class="text-link" id="credits-button">Project Credits</button><a class="text-link" href="#supporters">Supporters</a><a class="text-link" href="https://echo-works-support-20261209.myworkspace-0851.chatgpt.site/admin/sponsors/">Manage List</a><span>Player Project · Unofficial</span></div></div></footer>
+
+  <dialog id="credits-dialog" class="dialog"><div class="dialog-heading"><span class="dialog-kicker">TFD OFFLINE</span><button class="dialog-close" type="button" data-close aria-label="Close project credits">×</button></div><h2>Continuing on the shoulders of contributors.</h2><p>Original source: 呵<br>Maintainer: 狗屁王<br>Contributors: 星⭐空, ~</p><p>Thanks to the original codebase and every contributor. The hero character art uses an official screenshot from PlayStation’s game page.</p><a class="text-link" href="https://www.playstation.com/en-sg/games/the-first-descendant/" target="_blank" rel="noopener noreferrer">View Screenshot Source</a><p class="credits-note">TFD Offline is a fan/player project and is not affiliated with the game publisher.</p></dialog>
+</body>
+</html>

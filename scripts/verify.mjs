@@ -61,8 +61,14 @@ async function main() {
   const requiredFiles = [
     'index.html',
     'resources/index.html',
+    'resources/gta6-larp/index.html',
     'projects/tfd-offline/index.html',
     'support/index.html',
+    'en/index.html',
+    'en/resources/index.html',
+    'en/resources/gta6-larp/index.html',
+    'en/projects/tfd-offline/index.html',
+    'en/support/index.html',
     'api/supporters',
     'api/supporters.json',
     'app.js',
@@ -117,6 +123,17 @@ async function main() {
       throw new Error(`Found Cloudflare beacon script in ${path.relative(ROOT_DIR, htmlFile)}`);
     }
 
+    const langMatch = /<a\b[^>]*class=(["'])[^"']*\blang-switch\b[^"']*\1[^>]*href=(["'])([^"']+)\2/i.exec(html);
+    if (!langMatch) {
+      throw new Error(`Missing .lang-switch anchor in ${path.relative(ROOT_DIR, htmlFile)}`);
+    }
+    const langHref = langMatch[3];
+    if (!langHref.startsWith('/') || !(await resolvesInDist(langHref, rewriteMap))) {
+      throw new Error(
+        `Invalid .lang-switch target "${langHref}" in ${path.relative(ROOT_DIR, htmlFile)}`
+      );
+    }
+
     let match;
     while ((match = linkRegex.exec(html)) !== null) {
       const target = match[2];
@@ -132,12 +149,14 @@ async function main() {
     }
   }
 
-  const supportHtml = await fs.readFile(path.join(DIST_DIR, 'support', 'index.html'), 'utf8');
-  if (!supportHtml.includes(EXPECTED_ADMIN_URL)) {
-    throw new Error('dist/support/index.html missing rewritten admin URL');
-  }
-  if (/href=(["'])\/admin\/sponsors/i.test(supportHtml)) {
-    throw new Error('dist/support/index.html still contains relative /admin/sponsors link');
+  for (const supportRel of ['support/index.html', 'en/support/index.html']) {
+    const supportHtml = await fs.readFile(path.join(DIST_DIR, supportRel), 'utf8');
+    if (!supportHtml.includes(EXPECTED_ADMIN_URL)) {
+      throw new Error(`dist/${supportRel} missing rewritten admin URL`);
+    }
+    if (/href=(["'])\/admin\/sponsors/i.test(supportHtml)) {
+      throw new Error(`dist/${supportRel} still contains relative /admin/sponsors link`);
+    }
   }
 
   const specialFiles = new Set(['api/supporters', 'api/supporters.json']);

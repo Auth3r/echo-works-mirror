@@ -40,3 +40,10 @@ reducedMotion.addEventListener('change', event => {
   observer?.disconnect();
   for (const animation of activeAnimations) animation.cancel();
 });
+
+document.querySelectorAll('.lang-switch').forEach(link => {
+  link.addEventListener('click', () => {
+    const base = link.getAttribute('href').split('#')[0];
+    if (location.hash) link.setAttribute('href', base + location.hash);
+  });
+});

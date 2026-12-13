@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" class="project-document">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="GTA VI PC Guide: choosing the right LARP package, updating from 1.3.0 to 1.3.1 RC1 without losing saves/cache, and tuning graphics with F10.">
+  <title>GTA VI · PC Setup, Updating &amp; Graphics Tuning — Echo Works</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="zh-CN" href="https://echoworks.fun/resources/gta6-larp/">
+  <link rel="alternate" hreflang="en" href="https://echoworks.fun/en/resources/gta6-larp/">
+  <link rel="alternate" hreflang="x-default" href="https://echoworks.fun/resources/gta6-larp/">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/project.css">
+  <style>
+    .project-hero{min-height:260px}.project-hero h1{font-family:inherit;font-size:clamp(2.2rem,6vw,4rem)}
+    .guide-chapter a{color:#f17685;text-decoration:underline;text-underline-offset:4px}
+    .project-hero-note,.project-byline,.breadcrumbs,.project-section-heading p,.guide-toc a,.package-help{font-size:14px!important}
+    .guide-note p{font-size:16px}.guide-chapter h4{font-size:18px}.guide-chapter ul{padding-left:24px;color:#aab2c3;line-height:1.95;margin-top:14px}
+    .download-group-title{font-size:22px;line-height:1.5;margin:30px 0 10px;scroll-margin-top:86px}.download-group-intro{font-size:16px;line-height:1.9;color:#aab2c3;margin-bottom:18px}
+    .download-package code{color:#e3e5ed;font:16px/1.8 Consolas,monospace}.folder-example{white-space:pre-wrap;overflow-wrap:anywhere;background:#12161f;border:1px solid #30333c;padding:18px 20px;margin-top:18px;font:15px/1.9 Consolas,'Microsoft YaHei',monospace}
+  </style>
+  <link rel="stylesheet" href="/motion.css">
+  <script type="module" src="/motion.js"></script>
+</head>
+<body id="top" class="project-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="wordmark" href="/en/" aria-label="Echo Works Home"><span class="wordmark-symbol" aria-hidden="true"><b></b><b></b><b></b></span><span>ECHO <strong>WORKS</strong></span></a>
+    <nav aria-label="Main navigation"><a href="/en/">Home</a><a href="/en/#projects">Projects</a><a href="/en/resources/">Resources</a></nav>
+    <div class="header-actions"><a class="login-button project-support-link" href="/en/support/">Support</a><a class="lang-switch" href="/resources/gta6-larp/" lang="zh-CN" hreflang="zh-CN" aria-label="切换中文">中文</a></div>
+  </div></header>
+  <main id="main">
+    <section class="project-hero" aria-labelledby="project-title"><div class="container project-hero-content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/en/resources/">Resources</a><span aria-hidden="true">/</span><span>GTA VI</span></nav>
+      <p class="project-byline">LARP 1.3.1 RC1 · Windows</p>
+      <h1 id="project-title">GTA VI <span>Setup, Updating &amp; Graphics</span></h1>
+      <p class="project-hero-statement">First time? Prepare the game files and launcher. Just updating LARP? Keep your existing game files.</p>
+      <p class="project-hero-note">Compiled 2026.12.09</p>
+    </div></section>
+    <nav class="project-section-nav" aria-label="Guide sections"><div class="container"><a href="#download">Downloads</a><a href="#install">Launch</a><a href="#update">Update</a><a href="#settings">Graphics</a><a href="#faq">FAQ</a></div></nav>
+    <div class="container project-content">
+      <section id="download" class="project-section">
+        <div class="project-section-heading"><div><h2>Download Game Files &amp; LARP Launcher</h2><p>The game files and the launcher are separate. If you already have the game, only grab LARP; if upgrading LARP, grab the UPDATE package.</p></div></div>
+        <h3 class="download-group-title">LARP Launcher · GitHub</h3>
+        <p class="download-group-intro">First-time setup: download the FULL package matching your GPU vendor. Existing installs: download the UPDATE package.</p>
+        <div class="guide-note"><p><strong>Below is the 1.3.1 release candidate.</strong> As of 2026.12.09, these builds carry <code>rc.1</code>, while the stable release remains <a class="text-link" href="https://github.com/larpcity/larp/releases/tag/v1.3.0" target="_blank" rel="noopener noreferrer">1.3.0</a>. Our own hands-on testing was on 1.3.0; 1.3.1 has not been live-tested here yet.</p></div>
+        <div class="package-grid">
+          <article class="download-package"><h3>AMD GPUs</h3><p>For example, the RX 9070 used in our test PC. Pick the Windows AMD build.</p><a class="button button-red" href="https://github.com/larpcity/larp/releases/download/v1.3.1-amd-rc.1/larp-v1.3.1-amd-rc.1-windows-amd-FULL.zip">Download AMD FULL</a><p><a class="text-link" href="https://github.com/larpcity/larp/releases/download/v1.3.1-amd-rc.1/larp-v1.3.1-amd-rc.1-windows-amd-UPDATE.zip">Existing install: Download AMD UPDATE</a></p><p class="package-help">Version: 1.3.1-amd-rc.1 · <a class="text-link" href="https://github.com/larpcity/larp/releases/tag/v1.3.1-amd-rc.1" target="_blank" rel="noopener noreferrer">Release Notes</a></p></article>
+          <article class="download-package"><h3>NVIDIA GPUs</h3><p>Pick the Windows NVIDIA build—never mix or overwrite with AMD archives.</p><a class="button button-outline" href="https://github.com/larpcity/larp/releases/download/v1.3.1-rc.1/larp-v1.3.1-rc.1-windows-FULL.zip">Download NVIDIA FULL</a><p><a class="text-link" href="https://github.com/larpcity/larp/releases/download/v1.3.1-rc.1/larp-v1.3.1-rc.1-windows-UPDATE.zip">Existing install: Download NVIDIA UPDATE</a></p><p class="package-help">Version: 1.3.1-rc.1 · <a class="text-link" href="https://github.com/larpcity/larp/releases/tag/v1.3.1-rc.1" target="_blank" rel="noopener noreferrer">Release Notes</a>. NVIDIA users must follow the <a class="text-link" href="https://github.com/larpcity/larp/blob/v1.3.1-rc.1/docs/setup-and-quickstart.md#step-2--apply-the-nvidia-shader-heap-fix-nvidia-gpus-only" target="_blank" rel="noopener noreferrer">official NVIDIA setup step</a>; we only tested AMD.</p></article>
+        </div>
+        <p class="project-source-note">Launcher builds come from upstream <a class="text-link" href="https://github.com/larpcity/larp/releases" target="_blank" rel="noopener noreferrer">LarpCity (LARP)</a> and contain no game files. You must provide your own legally held Xbox Series game files. Intel Arc or Linux users can choose the matching build on GitHub.</p>
+        <h3 class="download-group-title" id="cloud-downloads">China Cloud Drive Mirrors</h3>
+        <p class="download-group-intro">Backup mirrors on Baidu Netdisk and Quark Drive. Skip the game archive if you already have the game files.</p>
+        <div class="package-grid">
+          <article class="download-package"><h3>Baidu Netdisk</h3><p>Share name: GTA6.PC折腾</p><a class="button button-outline" href="https://pan.baidu.com/s/13iE3gOzVf_OLscBioi6V6w?pwd=GPUP" target="_blank" rel="noopener noreferrer">Open Baidu Netdisk</a><p>Code: <code>GPUP</code></p></article>
+          <article class="download-package"><h3>Quark Drive</h3><p>Share name: GTA6PC</p><a class="button button-outline" href="https://pan.quark.cn/s/b3205539d2f7?pwd=5THq" target="_blank" rel="noopener noreferrer">Open Quark Drive</a><p>Code: <code>5THq</code></p></article>
+        </div>
+        <p class="project-source-note">Inside Quark’s <code>GTA6PC</code> share, files are split into Game Archive, Executable, and Launcher folders. <a class="text-link" href="#prepare">See folder placement below.</a> To update to 1.3.1 RC1, grab the matching GPU UPDATE archive from GitHub above.</p>
+      </section>
+      <section class="project-section" id="guide">
+        <div class="guide-layout">
+          <nav class="guide-toc" aria-label="Guide contents"><a href="#prepare">Cloud File Placement</a><a href="#install">How to Launch</a><a href="#update">Updating from 1.3.0</a><a href="#changes">What’s in 1.3.1</a><a href="#compile">Slow First Launch</a><a href="#settings">Fixing Blur &amp; FPS</a><a href="#saves">Saves &amp; Cache</a><a href="#faq">Troubleshooting</a><a href="#sources">Testing &amp; Sources</a></nav>
+          <div class="guide-body">
+            <section class="guide-chapter" id="prepare"><h3>How to Organize Downloaded Cloud Files</h3>
+              <p>Following Quark’s <code>GTA6PC</code> layout below. If you already have working game files, skip the 49-part game archive and only prepare LARP.</p>
+              <h4>Understand the Three Folders</h4>
+              <ul>
+                <li><strong>GTA6GAME:</strong> 49-part RAR archive of the game files (<code>GTA6 v1.0.2.1 Xbox.part01.exe</code> through <code>part49.rar</code>).</li>
+                <li><strong>GTA6exe可执行文件:</strong> Contains <code>game_scarlett_master.exe</code> alone (cannot run by itself without the game data).</li>
+                <li><strong>启动器 → larp:</strong> Contains <code>Larp.1.31.zip</code> (the launcher package, not the game).</li>
+              </ul>
+              <h4>Place Files in This Order</h4>
+              <ol>
+                <li><strong>Download all 49 parts into one folder.</strong> Open <code>part01.exe</code> with a split-RAR extractor and extract from part 1 only—parts 2–49 will be read automatically. Do not rename files. (<code>part01.exe</code> is a self-extracting archive, not the game launcher.)</li>
+                <li><strong>Locate the extracted game folder.</strong> You should see <code>appdata0.rpf</code>, <code>common.rpf</code>, etc. If <code>game_scarlett_master.exe</code> is missing there, copy it from the Executable folder into this same directory.</li>
+                <li><strong>Extract LARP into a separate folder.</strong> Never mix LARP inside the game folder. Look for <code>configure.cmd</code>, <code>series-x.cmd</code>, and <code>series-s.cmd</code>.</li>
+              </ol>
+              <p>Check the GPU notes inside any mirror launcher archive; if unclear, download the GPU-specific FULL archive directly from GitHub above.</p>
+              <p>Your final folder layout should look like this:</p>
+              <pre class="folder-example"><code>Your chosen folder/
+├─ GameFolder/
+│  ├─ game_scarlett_master.exe
+│  ├─ appdata0.rpf
+│  └─ ...other game files
+└─ Larp/
+   ├─ configure.cmd
+   ├─ series-x.cmd
+   ├─ series-s.cmd
+   └─ bin/</code></pre>
+              <p><strong>When running <code>configure.cmd</code>, select the GameFolder above</strong>—not the download directory, archive parts folder, or the Larp folder itself.</p>
+              <p>The split archives alone are ~194 GB, plus extra disk space needed for the extracted game. Ensure enough free space for both.</p>
+            </section>
+            <section class="guide-chapter" id="install"><h3>How to Launch</h3>
+              <ol>
+                <li><strong>Extract the FULL archive into its own Larp folder</strong>, separate from the game files.</li>
+                <li><strong>Double-click <code>configure.cmd</code></strong> and paste the full path to the folder containing <code>game_scarlett_master.exe</code>, then press Enter.</li>
+                <li><strong>Pick a console profile:</strong> Upstream recommends <code>series-x.cmd</code> (XSX mode) for 16 GB+ VRAM, or <code>series-s.cmd</code> (XSS mode) for 8–12 GB VRAM. Use that same shortcut on future runs.</li>
+              </ol>
+              <p>Both profiles share the same Larp folder—switching doesn’t require re-downloading the game. Our testing used XSX; XSS hasn’t been compared side-by-side yet.</p>
+              <p>Do not run <code>game_scarlett_master.exe</code> or <code>bin\larp.exe</code> directly. For lower-VRAM GPUs, check the <a href="https://github.com/larpcity/larp/blob/v1.3.1-amd-rc.1/docs/setup-and-quickstart.md#step-4--choose-series-scmd-or-series-xcmd-by-vram" target="_blank" rel="noopener noreferrer">official mode recommendations</a>.</p>
+            </section>
+            <section class="guide-chapter" id="update"><h3>Updating an Existing Install</h3>
+              <p><strong>To upgrade from 1.3.0 to 1.3.1 RC1, extract the UPDATE archive over your existing Larp folder.</strong> No need to delete the old install or re-download the game.</p>
+              <ol>
+                <li><strong>Close the game and back up saves:</strong> Copy the <code>data</code> folder from your old Larp directory to a safe place (it holds saves and graphics settings).</li>
+                <li><strong>Download the matching UPDATE archive</strong> for your GPU (AMD or NVIDIA).</li>
+                <li><strong>Extract and overwrite</strong> directly into your existing Larp folder (replace existing files; don’t nest <code>Larp\Larp</code> or extract into the game folder).</li>
+                <li><strong>Launch via your usual <code>series-x.cmd</code> or <code>series-s.cmd</code></strong> and confirm the window title shows <code>1.3.1</code> along with your saves and settings.</li>
+              </ol>
+              <p><strong>Keep your existing <code>data</code>, <code>cache</code>, and <code>game-dir.txt</code></strong> intact so saves, settings, and precompiled caches stay preserved.</p>
+              <div class="project-faq">
+                <details><summary>I previously edited launch scripts manually<span aria-hidden="true">+</span></summary><div><p>Back up your edits before overwriting <code>bin\launch.ps1</code>. Afterwards, copy <code>user.example.ps1</code> to <code>user.ps1</code> and place your custom lines there so future updates leave them intact.</p></div></details>
+                <details><summary>I want a clean install using the FULL package<span aria-hidden="true">+</span></summary><div><p>Extract the FULL archive to a new folder, then copy <code>data</code>, <code>cache</code>, and <code>game-dir.txt</code> from your old Larp folder before launching.</p></div></details>
+              </div>
+              <p>Reference: <a href="https://github.com/larpcity/larp/blob/v1.3.1-amd-rc.1/docs/releases.md#updating-without-recompiling-shaders" target="_blank" rel="noopener noreferrer">Official Update Guide</a>.</p>
+            </section>
+            <section class="guide-chapter" id="changes"><h3>What’s New in 1.3.1</h3>
+              <p>Summary from upstream release notes (not yet live-verified on our test PC):</p>
+              <ul>
+                <li><strong>First-launch loading optimizations</strong> (actual speedup varies by hardware and existing cache).</li>
+                <li><strong>Persistent user launch overrides</strong> via <code>user.ps1</code>.</li>
+                <li><strong>New F10 → Display options</strong> (vignette, film grain, lens flare, FOV, HDR—experimental options for game 1.0.2.1).</li>
+              </ul>
+              <p><strong>Known open issues:</strong> NVIDIA notes fixes for black-object flicker and blocky shadows, while similar AMD artifacts, sudden late-session FPS drops, ~1-hour audio crackle, and partial HDR menu behavior remain under investigation.</p>
+              <p>Compare <a href="https://github.com/larpcity/larp/releases/tag/v1.3.1-amd-rc.1" target="_blank" rel="noopener noreferrer">AMD release notes</a> and <a href="https://github.com/larpcity/larp/releases/tag/v1.3.1-rc.1" target="_blank" rel="noopener noreferrer">NVIDIA release notes</a>.</p>
+            </section>
+            <section class="guide-chapter" id="compile"><h3>First Launch Is Slow — Don’t Force Close</h3>
+              <p>First launch compiles shader pipelines, leaving a gray screen with a progress counter at the top.</p>
+              <p><strong>As long as the counter is advancing, let it finish.</strong> Compiled pipelines are cached for future launches. Input is ignored while compiling; if it remains on the gray screen after completion, press Enter or Start / A on your controller.</p>
+              <p><strong>Waiting again after an update is normal:</strong> keep your <code>cache</code> folder so existing data is reused where possible.</p>
+            </section>
+            <section class="guide-chapter" id="settings"><h3>Blurry Image or Low FPS? Press F10</h3>
+              <p><strong>F10 opens Graphics Settings; F9 toggles the performance overlay.</strong> Out of the box, the tutorial looked soft and sluggish, but tuning a few options improved image clarity noticeably.</p>
+              <h4>Suggested Order to Tune</h4>
+              <ol>
+                <li><strong>Enable FSR (AMD) or DLSS (NVIDIA).</strong></li>
+                <li><strong>Start with Quality mode</strong> (or Balanced if you need more FPS).</li>
+                <li><strong>Turn off Motion Blur</strong> and check clarity while panning the camera.</li>
+                <li><strong>Increase Sharpness gradually</strong> without over-sharpening edges.</li>
+                <li><strong>If still GPU-bound</strong>, step down Shadows, Global Illumination, or Reflections one setting at a time.</li>
+              </ol>
+              <h4>Blurry on a 4K Display?</h4>
+              <p>Check the output resolution inside F10—if set to 1080p on a 4K screen it will look soft. Try 1440p if you have GPU headroom (changing output resolution requires restarting the game).</p>
+              <h4>2× Frame Generation</h4>
+              <p>Smooths frame pacing visually without doubling input responsiveness. Test it only after dialing in your base settings, and disable it if you see flicker, latency, or GPU timeouts. AMD FSR Frame Gen is built in; NVIDIA multi-frame options are documented in <code>FRAME-GENERATION.md</code>.</p>
+              <div class="guide-note"><p><strong>Our RX 9070 snapshot:</strong> 1080p, FSR Balanced, Sharpness 1, Motion Blur Off, 2× Frame Generation—noticeably cleaner and smoother in our session, though exact settings depend on your display and GPU.</p></div>
+            </section>
+            <section class="guide-chapter" id="saves"><h3>Keeping Settings &amp; Saves Safe</h3>
+              <p>F10 changes save automatically. Before updating LARP, exit cleanly and back up <code>Larp\data</code> (saves + graphics settings) and keep <code>Larp\cache</code>.</p>
+            </section>
+            <section class="guide-chapter" id="faq"><h3>Troubleshooting</h3><div class="project-faq">
+              <details><summary>Missing volume or corrupt archive error when extracting<span aria-hidden="true">+</span></summary><div><p>Ensure all 49 parts finished downloading with original filenames in one folder. Re-download only the missing or damaged volume, then extract from <code>part01.exe</code>.</p></div></details>
+              <details><summary>Missing files error after extraction<span aria-hidden="true">+</span></summary><div><p>Check that you used the FULL package (not UPDATE) and matched AMD vs. NVIDIA correctly.</p></div></details>
+              <details><summary>Game folder not found<span aria-hidden="true">+</span></summary><div><p>Re-run <code>configure.cmd</code> and enter the directory path containing <code>game_scarlett_master.exe</code>, not the <code>.exe</code> file path itself.</p></div></details>
+              <details><summary>Old version or missing saves after updating<span aria-hidden="true">+</span></summary><div><p>Make sure you didn’t nest <code>Larp\Larp</code> when extracting, or copy your backed-up <code>data</code> folder into the new Larp root.</p></div></details>
+              <details><summary>Laptop using integrated GPU instead of discrete GPU<span aria-hidden="true">+</span></summary><div><p>In Windows <em>Settings → System → Display → Graphics</em>, add <code>Larp\bin\larp.exe</code> and set it to High Performance.</p></div></details>
+              <details><summary>Black screen, crash, or AMD driver timeout<span aria-hidden="true">+</span></summary><div><p>Save the error screenshot, disable Frame Generation to test, and note your GPU model, driver version, and exact scene/action. Driver timeouts occurred on both older and newer AMD drivers during our testing, so keep your saves and logs intact rather than deleting everything.</p></div></details>
+            </div></section>
+            <section class="guide-chapter" id="sources"><h3>Test Context &amp; Upstream Sources</h3>
+              <p>Hands-on testing here ran <strong>LARP 1.3.0 AMD</strong> on a desktop with i9-13900F, RX 9070, and ~64 GB RAM in XSX mode, progressing through the boat and windmill search sequence. F10 graphics adjustments noticeably improved visual clarity.</p>
+              <p><strong>1.3.1 RC1, XSS mode comparison, and laptop behavior have not been live-tested here yet.</strong> Driver timeouts occurred on both 26.8.1 and 26.11.2, so long-term stability remains open.</p>
+              <p>LARP is maintained by LarpCity. References verified 2026.12.09: <a href="https://github.com/larpcity/larp/releases/tag/v1.3.1-amd-rc.1" target="_blank" rel="noopener noreferrer">1.3.1 AMD RC1</a>, <a href="https://github.com/larpcity/larp/releases/tag/v1.3.1-rc.1" target="_blank" rel="noopener noreferrer">NVIDIA RC1</a>, <a href="https://github.com/larpcity/larp/blob/v1.3.1-amd-rc.1/docs/setup-and-quickstart.md" target="_blank" rel="noopener noreferrer">Quickstart Docs</a>, and <a href="https://github.com/larpcity/larp/blob/v1.3.1-amd-rc.1/docs/releases.md" target="_blank" rel="noopener noreferrer">Release Docs</a>.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><p>Echo Works · Game Setup Guide</p><a class="text-link" href="#top">Back to Top</a></div></footer>
+</body>
+</html>
