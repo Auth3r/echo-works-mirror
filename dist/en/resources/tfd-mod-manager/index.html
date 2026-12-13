@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" class="project-document">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="How to use Offline MOD Manager for The First Descendant (TFD Offline), plus the Bunny Skin Fix v2.3.0 and Serena CMN_97-to-Nell (Raven) outfit mod.">
+  <title>The First Descendant · Offline MOD Manager Guide &amp; Skins — Echo Works</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="zh-CN" href="https://echoworks.fun/resources/tfd-mod-manager/">
+  <link rel="alternate" hreflang="en" href="https://echoworks.fun/en/resources/tfd-mod-manager/">
+  <link rel="alternate" hreflang="x-default" href="https://echoworks.fun/resources/tfd-mod-manager/">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/project.css">
+  <style>
+    .project-hero-art img{object-position:62% 24%}
+    .guide-chapter ul{margin:14px 0 0;padding-left:22px;color:#aab2c3;font-size:16px;line-height:1.95}
+    .guide-chapter ul li+li{margin-top:10px}
+    .mod-list-meta{list-style:none;padding:0;margin:16px 0 0;font-size:13px;color:#9da6b8;line-height:1.85}
+    .mod-list-meta li+li{margin-top:6px}
+    .mod-list-meta code{font-family:Consolas,monospace;color:#d7dce8}
+    .guide-shot{margin:20px 0 6px;border:1px solid #2b2e37;border-radius:3px;overflow:hidden;background:#10131a}
+    .guide-shot img{display:block;width:100%;height:auto}
+    .guide-shot figcaption{padding:11px 16px;font-size:13px;color:#9aa2b5;border-top:1px solid #22252e;line-height:1.7}
+    .mod-showcase-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}
+    .mod-card{border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
+    .mod-card-art{display:block;aspect-ratio:16/9;overflow:hidden;background:#0d1016;border-bottom:1px solid var(--line)}
+    .mod-card-art img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
+    .mod-card-body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+    .mod-card-kicker{font-size:12px;color:#c4858a;letter-spacing:.04em}
+    .mod-card-body h3{font-size:21px;font-weight:600;line-height:1.45;margin-top:6px}
+    .mod-card-body>p{font-size:15px;color:#aab2c3;line-height:1.85;margin-top:10px}
+    .mod-card-body ul{margin:14px 0 0;padding-left:18px;font-size:14px;color:#9da6b8;line-height:1.85}
+    .mod-card-body li+li{margin-top:6px}
+    .mod-card-note{margin-top:auto;padding-top:14px;border-top:1px solid #252832;font-size:12px;color:#838b9d;line-height:1.75}
+    @media(max-width:700px){.mod-showcase-grid{grid-template-columns:1fr}}
+  </style>
+  <link rel="stylesheet" href="/motion.css">
+  <script type="module" src="/motion.js"></script>
+</head>
+<body id="top" class="project-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="/en/" aria-label="Echo Works Home"><span class="wordmark-symbol" aria-hidden="true"><b></b><b></b><b></b></span><span>ECHO <strong>WORKS</strong></span></a>
+      <nav aria-label="Main navigation"><a href="/en/">Home</a><a href="/en/#projects">Projects</a><a href="/en/resources/">Resources</a></nav>
+      <div class="header-actions"><a class="login-button project-support-link" href="/en/support/">Support</a><a class="lang-switch" href="/resources/tfd-mod-manager/" lang="zh-CN" hreflang="zh-CN" aria-label="切换中文">中文</a></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="project-hero" aria-labelledby="project-title">
+      <div class="project-hero-art"><img src="/assets/mod-raven-serena.jpg" alt="Nell (Raven) wearing Serena's exclusive CMN_97 outfit in the lobby" width="1280" height="720" fetchpriority="high"></div>
+      <div class="container project-hero-content">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/en/resources/">Resources</a><span aria-hidden="true">/</span><span>TFD MOD Manager</span></nav>
+        <p class="project-byline">The First Descendant · Tool &amp; Skin Mods</p>
+        <h1 id="project-title">Offline <span>MOD Manager</span></h1>
+        <p class="project-hero-statement">Isolated mounting, one-click clean restore, zero edits to game files.</p>
+        <p class="project-hero-note">Supports TFD Offline 773919 / 782063 · Includes Bunny Skin Fix &amp; Serena-to-Nell outfit port</p>
+      </div>
+    </section>
+
+    <nav class="project-section-nav" aria-label="Page sections"><div class="container"><a href="#download">Packages</a><a href="#mods">Companion Skins</a><a href="#setup">Setup Guide</a><a href="#faq">FAQ</a></div></nav>
+
+    <div class="container project-content">
+      <section id="download" class="project-section download-section" aria-labelledby="download-title">
+        <div class="project-section-heading"><div><h2 id="download-title">Offline MOD Manager &amp; Companion Mods</h2><p><strong>Manager v1.0.0</strong><span class="metadata-separator">·</span>For 773919 / 782063<span class="metadata-separator">·</span>Updated 2026.12.14</p></div><a class="text-link" href="/en/projects/tfd-offline/">Back to TFD Offline Downloads</a></div>
+        <div class="download-layout">
+          <div class="package-grid">
+            <article class="download-package">
+              <h3>MOD Manager (Standalone)</h3><p>Runs independently of the TFD launcher with built-in 10-hook PE verification and exact path mounting.</p>
+              <p class="package-filename">Offline-Mod-Manager-v1.0.0-win-x64.zip · 59.9 MB</p>
+              <a class="button button-red" href="https://discord.gg/qypbFAVKW" target="_blank" rel="noopener noreferrer">Get It in Discord</a>
+              <p class="package-help">Extract and run <code>ModManager.exe</code>. Supports drag-and-drop import for .zip / .rar / .7z and pak triads.</p>
+            </article>
+            <article class="download-package">
+              <h3>Companion Skin Mods (2 Packs)</h3><p>Drag either archive straight into the manager window to import, toggle on, and click Apply.</p>
+              <ul class="mod-list-meta">
+                <li><strong>All-Descendant Bunny Skin Fix v2.3.0</strong><br><code>TFD-Bunny-Skin-Fix-v2.3.0.zip</code> · 43.5 MB</li>
+                <li><strong>Nell Outfit Mod (Serena CMN_97 · R07-A Candidate)</strong><br><code>蕾雯服装mod-r07a-候选.zip</code> · 5.2 MB</li>
+              </ul>
+              <a class="button button-outline" href="https://discord.gg/qypbFAVKW" target="_blank" rel="noopener noreferrer">Download &amp; Feedback on Discord</a>
+              <p class="package-help">Original game files are never patched; use one-click Clean Restore anytime.</p>
+            </article>
+          </div>
+          <aside class="compatibility" aria-labelledby="compatibility-title">
+            <h3 id="compatibility-title">Compatibility &amp; Isolation</h3>
+            <dl><div><dt>Platform</dt><dd>Windows x64</dd></div><div><dt>Clients</dt><dd>773919 / 782063</dd></div><div><dt>Formats</dt><dd>.pak / .utoc / .ucas</dd></div><div><dt>Staging Dir</dt><dd>UserDir/Saved/Paks</dd></div></dl>
+            <p>Only files registered in <code>.mod-manager-managed.json</code> are touched when staging or cleaning, leaving your base game files untouched.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="mods" class="project-section" aria-labelledby="mods-title">
+        <div class="project-section-heading"><div><h2 id="mods-title">Companion Skin Mods Included</h2><p>Both mods support TFD Offline builds 773919 and 782063 (ready for v0.7.0 Stable).</p></div></div>
+        <div class="mod-showcase-grid">
+          <article class="mod-card">
+            <div class="mod-card-art"><img src="/assets/mod-bunny-fix.jpg" alt="In-game preview of All-Descendant Bunny Skin Fix" width="1024" height="576" loading="lazy"></div>
+            <div class="mod-card-body">
+              <p class="mod-card-kicker">BUNNYSKINFIX_P · v2.3.0</p>
+              <h3>All-Descendant Bunny Skin Fix</h3>
+              <p>Fixes the chest/shoulder-arm seam tearing on the Bunny Girl outfit <code>CMN_41 (BODY_019)</code> across all 11 female Descendants (Viessa, Bunny, Freyna, Gley, Sharen, Valby, Luna, Hailey, Ines, Serena, and Nell).</p>
+              <ul>
+                <li>Restores native shoulder/upper-arm twist bones so the 8 bare-shoulder variants no longer split at the seam when arms hang naturally.</li>
+                <li>Refines normal feathering and tangents along the upper-chest curve to remove harsh lighting creases.</li>
+                <li>Preserves original chest physics and leaves shared head meshes untouched.</li>
+              </ul>
+              <p class="mod-card-note">Pak stem: <code>BunnySkinFix_P</code> · Target slot: <code>CMN_41 (BODY_019)</code> · Covers all 11 female meshes.</p>
+            </div>
+          </article>
+          <article class="mod-card">
+            <div class="mod-card-art"><img src="/assets/mod-raven-serena.jpg" alt="Nell (Raven) wearing Serena's exclusive CMN_97 outfit in lobby" width="1280" height="720" loading="lazy"></div>
+            <div class="mod-card-body">
+              <p class="mod-card-kicker">TEXTUREPROBE_P · R07-A Candidate</p>
+              <h3>Serena’s Exclusive Skin on Nell (CMN_97 → 056)</h3>
+              <p>Ports Serena’s exclusive off-shoulder white tie-top &amp; denim shorts outfit (<code>CMN_97</code>) to <strong>Nell (Raven / PC_020)</strong> slot <code>056</code>, fitted cleanly to her proportions.</p>
+              <ul>
+                <li>Built on R06 (which passed in-game distant-view testing), with R07-A refining vertex alpha along the upper-chest seam for smoother skin blending.</li>
+                <li>Compatible with both 773919 and 782063 clients and automatically tags target character and slot <code>056</code> upon import.</li>
+                <li><strong>Testing status:</strong> R06 passed far-view live checks; R07-A is a seam-improvement candidate—close-up feedback in Discord is welcome.</li>
+              </ul>
+              <p class="mod-card-note">Pak stem: <code>TextureProbe_P</code> · If both R06 and R07-A are imported, enable only one at a time.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="setup" class="project-section guide-section" aria-labelledby="setup-title">
+        <div class="project-section-heading"><div><h2 id="setup-title">How to Use Offline MOD Manager</h2><p>Five quick steps to mount mods safely without modifying your base game files. (Note: the current v1.0.0 desktop UI labels are in Chinese.)</p></div></div>
+        <div class="guide-layout">
+          <nav class="guide-toc" aria-label="Guide contents"><a href="#step-prepare">1. Paths &amp; Verification</a><a href="#step-import">2. Import &amp; Load Order</a><a href="#step-mount">3. Exact Mount &amp; Launch</a><a href="#step-restore">4. Clean Restore</a><a href="#faq">5. FAQ</a></nav>
+          <div class="guide-body">
+            <figure class="guide-shot">
+              <img src="/assets/mod-manager-ui.jpg" alt="Offline MOD Manager UI showing 782063 10-Hook ready badge, load order list, and Apply/Launch buttons" width="1024" height="624" loading="lazy">
+              <figcaption>Main workspace: verify the green <code>782063 · 10 Hook 就绪</code> badge at the top, toggle your mods in the center list, then click Apply &amp; Launch.</figcaption>
+            </figure>
+
+            <section id="step-prepare" class="guide-chapter" aria-labelledby="step-prepare-title">
+              <h3 id="step-prepare-title">1. Extract &amp; Configure Game Paths</h3>
+              <ol>
+                <li>Extract <code>Offline-Mod-Manager-v1.0.0-win-x64.zip</code> into an empty folder and launch <code>ModManager.exe</code>.</li>
+                <li>Ensure <strong>TFD Offline</strong> is selected in the top-left game switcher, then open <strong>路径与配置 (Paths &amp; Config)</strong> in the left sidebar:</li>
+              </ol>
+              <ul>
+                <li><strong>游戏主程序 (Game Executable):</strong> Click <em>选择主程序</em> and pick your 782063 (or 773919) <code class="path-code">The First Descendant\M1\Binaries\Win64\M1-Win64-Shipping.exe</code>The manager runs a 10-hook PE signature check and shows a green badge (e.g., <code>782063 · 10 Hook 就绪</code>) when ready.</li>
+                <li><strong>MOD 部署目录 (Staging Directory):</strong> Keep the default <code>Saved/Paks</code> inside your isolated user directory—it never alters the base game directory.</li>
+                <li><strong>隔离启动入口 (Isolated Launch Entry, optional):</strong> To launch directly from the manager, point this to your TFD Offline root <code>启动器.cmd</code>.</li>
+              </ul>
+            </section>
+
+            <section id="step-import" class="guide-chapter" aria-labelledby="step-import-title">
+              <h3 id="step-import-title">2. Import Mods &amp; Set Load Priority</h3>
+              <ol>
+                <li>Switch back to <strong>MOD 序列 (Load Order)</strong> and click <strong>导入包/文件 (Import)</strong>, or drag-and-drop any <code>.zip</code> / <code>.rar</code> / <code>.7z</code> archive, folder, or loose <code>.pak / .utoc / .ucas</code> triad straight onto the window.</li>
+                <li>Toggle on the mods you want in the center list:
+                  <ul>
+                    <li>Enable <strong>全角色兔女郎皮肤修复</strong> (Bunny Skin Fix v2.3.0);</li>
+                    <li>Enable <strong>蕾雯服装 MOD（R07-A 候选）</strong> (if R06 is also listed, leave R06 toggled off so two <code>TextureProbe_P</code> packs don’t conflict).</li>
+                  </ul>
+                </li>
+                <li>Drag the <code>⋮⋮</code> grip handle on the left of any row to reorder priority (top = highest priority, saved automatically). You can also save/clone multiple profiles under <strong>配置方案 (Profiles)</strong> at the top right.</li>
+              </ol>
+            </section>
+
+            <section id="step-mount" class="guide-chapter" aria-labelledby="step-mount-title">
+              <h3 id="step-mount-title">3. Select Exact Mount, Apply &amp; Launch</h3>
+              <ol>
+                <li>In the top command bar, keep the mount mode set to <strong>精确挂载 (Exact Mount)</strong> so only registered enabled mods are allowed through.</li>
+                <li>Click the teal <strong>应用部署 (Apply)</strong> button to stage active mod triads into your isolated <code>Saved/Paks</code> folder.</li>
+                <li>Click <strong>启动游戏 (Launch Game)</strong> to start with hooks active (or launch via TFD Offline after applying).</li>
+              </ol>
+              <div class="guide-note"><p><strong>Conflict Check:</strong> If the right-side <em>冲突与覆盖</em> panel flags a duplicate <code>pak_stem</code> or slot conflict, disable one of the conflicting mods before clicking Apply.</p></div>
+            </section>
+
+            <section id="step-restore" class="guide-chapter" aria-labelledby="step-restore-title">
+              <h3 id="step-restore-title">4. One-Click Clean Restore</h3>
+              <p>To revert back to a completely vanilla state, click <strong>清空还原原装 (Clean Restore)</strong> in the top bar.</p>
+              <p>The manager only removes files tracked in its own <code>.mod-manager-managed.json</code> manifest—leaving your game install, saves, and imported mod library untouched so you can re-enable anytime.</p>
+            </section>
+
+            <section id="faq" class="guide-chapter" aria-labelledby="faq-title">
+              <h3 id="faq-title">5. Frequently Asked Questions</h3>
+              <div class="project-faq">
+                <details><summary>What is the difference between Exact Mount, Observe, and Off?<span aria-hidden="true">+</span></summary><div><p><strong>精确挂载 (Exact Mount):</strong> Normal mode for playing with mods—only allows registered enabled <code>.pak/.utoc/.ucas</code> files.<br><strong>观察 (Observe):</strong> Logs mount activity for diagnostics without modifying mount behavior.<br><strong>关闭 (Off):</strong> Launches without the mount hook.</p></div></details>
+                <details><summary>Importing .rar or .7z archives fails<span aria-hidden="true">+</span></summary><div><p><code>.zip</code> works out of the box; <code>.rar</code> and <code>.7z</code> rely on a local installation of <code>7-Zip</code>, <code>WinRAR</code>, or <code>UnRAR</code>. If none is installed, extract the archive first and drag the extracted folder into the window.</p></div></details>
+                <details><summary>Why does it warn about a TextureProbe_P conflict?<span aria-hidden="true">+</span></summary><div><p>Both the R06 and R07-A Nell/Serena packs share the <code>TextureProbe_P</code> stem. Keep only one enabled at a time.</p></div></details>
+                <details><summary>Mods didn’t apply or client check isn’t green<span aria-hidden="true">+</span></summary><div><p>Verify <em>游戏主程序</em> points to a supported <code>773919</code> or <code>782063</code> <code>M1-Win64-Shipping.exe</code> and click <strong>应用部署 (Apply)</strong> before launching. Need help? Share screenshots and logs in our <a class="text-link" href="https://discord.gg/qypbFAVKW" target="_blank" rel="noopener noreferrer">Discord Server</a>.</p></div></details>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><div><a class="wordmark footer-wordmark" href="/en/">ECHO <strong>WORKS</strong></a><p>Revival &amp; Innovation.</p></div><div class="footer-links"><a class="text-link" href="/en/">Home</a><a class="text-link" href="/en/resources/">Resources</a><a class="text-link" href="/en/projects/tfd-offline/">TFD Offline</a><a class="text-link" href="#top">Back to Top</a></div></div></footer>
+</body>
+</html>

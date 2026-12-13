@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN" class="project-document">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="第一后裔 Offline MOD Manager 使用教程，以及配套全角色兔女郎皮肤修复 v2.3.0 与蕾雯（塞丽娜 CMN_97 外观移植）MOD 说明。">
+  <title>第一后裔 · MOD 管理器使用教程与配套皮肤 — Echo Works</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="zh-CN" href="https://echoworks.fun/resources/tfd-mod-manager/">
+  <link rel="alternate" hreflang="en" href="https://echoworks.fun/en/resources/tfd-mod-manager/">
+  <link rel="alternate" hreflang="x-default" href="https://echoworks.fun/resources/tfd-mod-manager/">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/project.css">
+  <style>
+    .project-hero-art img{object-position:62% 24%}
+    .guide-chapter ul{margin:14px 0 0;padding-left:22px;color:#aab2c3;font-size:16px;line-height:1.95}
+    .guide-chapter ul li+li{margin-top:10px}
+    .mod-list-meta{list-style:none;padding:0;margin:16px 0 0;font-size:13px;color:#9da6b8;line-height:1.85}
+    .mod-list-meta li+li{margin-top:6px}
+    .mod-list-meta code{font-family:Consolas,monospace;color:#d7dce8}
+    .guide-shot{margin:20px 0 6px;border:1px solid #2b2e37;border-radius:3px;overflow:hidden;background:#10131a}
+    .guide-shot img{display:block;width:100%;height:auto}
+    .guide-shot figcaption{padding:11px 16px;font-size:13px;color:#9aa2b5;border-top:1px solid #22252e;line-height:1.7}
+    .mod-showcase-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}
+    .mod-card{border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
+    .mod-card-art{display:block;aspect-ratio:16/9;overflow:hidden;background:#0d1016;border-bottom:1px solid var(--line)}
+    .mod-card-art img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
+    .mod-card-body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+    .mod-card-kicker{font-size:12px;color:#c4858a;letter-spacing:.04em}
+    .mod-card-body h3{font-size:21px;font-weight:600;line-height:1.45;margin-top:6px}
+    .mod-card-body>p{font-size:15px;color:#aab2c3;line-height:1.85;margin-top:10px}
+    .mod-card-body ul{margin:14px 0 0;padding-left:18px;font-size:14px;color:#9da6b8;line-height:1.85}
+    .mod-card-body li+li{margin-top:6px}
+    .mod-card-note{margin-top:auto;padding-top:14px;border-top:1px solid #252832;font-size:12px;color:#838b9d;line-height:1.75}
+    @media(max-width:700px){.mod-showcase-grid{grid-template-columns:1fr}}
+  </style>
+  <link rel="stylesheet" href="/motion.css">
+  <script type="module" src="/motion.js"></script>
+</head>
+<body id="top" class="project-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="/" aria-label="Echo Works 首页"><span class="wordmark-symbol" aria-hidden="true"><b></b><b></b><b></b></span><span>ECHO <strong>WORKS</strong></span></a>
+      <nav aria-label="主导航"><a href="/">首页</a><a href="/#projects">项目</a><a href="/resources/">资源目录</a></nav>
+      <div class="header-actions"><a class="login-button project-support-link" href="/support/">支持与鸣谢</a><a class="lang-switch" href="/en/resources/tfd-mod-manager/" lang="en" hreflang="en" aria-label="Switch to English">EN</a></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="project-hero" aria-labelledby="project-title">
+      <div class="project-hero-art"><img src="/assets/mod-raven-serena.jpg" alt="蕾雯身穿塞丽娜独占外观 CMN_97 实机大厅效果" width="1280" height="720" fetchpriority="high"></div>
+      <div class="container project-hero-content">
+        <nav class="breadcrumbs" aria-label="当前位置"><a href="/resources/">资源目录</a><span aria-hidden="true">/</span><span>TFD MOD 管理器</span></nav>
+        <p class="project-byline">第一后裔 · 工具与外观 MOD</p>
+        <h1 id="project-title">Offline <span>MOD Manager</span></h1>
+        <p class="project-hero-statement">独立挂载、一键还原，不改游戏本体文件。</p>
+        <p class="project-hero-note">适配 TFD Offline 773919 / 782063 · 附兔女郎修复与蕾雯移植皮肤</p>
+      </div>
+    </section>
+
+    <nav class="project-section-nav" aria-label="页面导航"><div class="container"><a href="#download">获取与包体</a><a href="#mods">配套皮肤</a><a href="#setup">使用教程</a><a href="#faq">常见问题</a></div></nav>
+
+    <div class="container project-content">
+      <section id="download" class="project-section download-section" aria-labelledby="download-title">
+        <div class="project-section-heading"><div><h2 id="download-title">Offline MOD Manager 与配套 MOD</h2><p><strong>管理器 v1.0.0</strong><span class="metadata-separator">·</span>适配 773919 / 782063<span class="metadata-separator">·</span>更新于 2026.12.14</p></div><a class="text-link" href="/projects/tfd-offline/">返回 TFD Offline 下载页</a></div>
+        <div class="download-layout">
+          <div class="package-grid">
+            <article class="download-package">
+              <h3>MOD 管理器（独立版）</h3><p>不用依赖 TFD 启动器即可独立运行，内置 10 处签名校验与精确挂载。</p>
+              <p class="package-filename">Offline-Mod-Manager-v1.0.0-win-x64.zip · 59.9 MB</p>
+              <a class="button button-red" href="https://in.fanbook.cn/ghKGXVFr" target="_blank" rel="noopener noreferrer">前往 Fanbook 社区获取</a>
+              <p class="package-help">解压后直接运行 <code>ModManager.exe</code>，支持 .zip / .rar / .7z 与三件套拖拽导入。</p>
+            </article>
+            <article class="download-package">
+              <h3>本次配套两款皮肤 MOD</h3><p>直接拖进管理器窗口即可导入，勾选启用后点「应用部署」。</p>
+              <ul class="mod-list-meta">
+                <li><strong>全角色兔女郎皮肤修复 v2.3.0</strong><br><code>TFD-Bunny-Skin-Fix-v2.3.0.zip</code> · 43.5 MB</li>
+                <li><strong>蕾雯服装 MOD（塞丽娜 CMN_97 · R07-A 候选）</strong><br><code>蕾雯服装mod-r07a-候选.zip</code> · 5.2 MB</li>
+              </ul>
+              <a class="button button-outline" href="https://in.fanbook.cn/ghKGXVFr" target="_blank" rel="noopener noreferrer">进社区下载与反馈</a>
+              <p class="package-help">均不改写游戏本体文件，随时可在管理器内一键「清空还原原装」。</p>
+            </article>
+          </div>
+          <aside class="compatibility" aria-labelledby="compatibility-title">
+            <h3 id="compatibility-title">适配与隔离说明</h3>
+            <dl><div><dt>运行平台</dt><dd>Windows x64</dd></div><div><dt>支持客户端</dt><dd>773919 / 782063</dd></div><div><dt>MOD 格式</dt><dd>.pak / .utoc / .ucas</dd></div><div><dt>部署目录</dt><dd>UserDir/Saved/Paks</dd></div></dl>
+            <p>管理器只读写 <code>.mod-manager-managed.json</code> 登记的托管文件，卸载时不会误删其他文件，也不会修改游戏本体。</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="mods" class="project-section" aria-labelledby="mods-title">
+        <div class="project-section-heading"><div><h2 id="mods-title">两款配套皮肤 MOD 说明</h2><p>均适配 TFD Offline 773919 与 782063（0.7.0 稳定版可用）。</p></div></div>
+        <div class="mod-showcase-grid">
+          <article class="mod-card">
+            <div class="mod-card-art"><img src="/assets/mod-bunny-fix.jpg" alt="全角色兔女郎皮肤修复实机预览" width="1024" height="576" loading="lazy"></div>
+            <div class="mod-card-body">
+              <p class="mod-card-kicker">BUNNYSKINFIX_P · v2.3.0</p>
+              <h3>全角色兔女郎皮肤修复</h3>
+              <p>针对全 11 位女性角色（维艾莎、邦妮、弗蕾娜、格莱、莎伦、沃尔比、露娜、海莉、伊内丝、塞丽娜、内尔/蕾雯）的兔女郎外观 <code>CMN_41 (BODY_019)</code> 胸口与肩臂衔接撕裂问题做原生骨骼修复。</p>
+              <ul>
+                <li>补齐原生肩臂骨骼，彻底消除沙恩等 8 名露肩版手臂垂落时的胸臂裂缝。</li>
+                <li>优化肩胸转角法线与切线，消减特定角度下的光影折痕。</li>
+                <li>完整保留原版胸部物理与共用头部，零串扰、零改游戏本体。</li>
+              </ul>
+              <p class="mod-card-note">包体名：<code>BunnySkinFix_P</code> · 目标槽位：<code>CMN_41 (BODY_019)</code> · 已完成 11 角色网格修复。</p>
+            </div>
+          </article>
+          <article class="mod-card">
+            <div class="mod-card-art"><img src="/assets/mod-raven-serena.jpg" alt="蕾雯穿戴塞丽娜独占外观 CMN_97 实机预览" width="1280" height="720" loading="lazy"></div>
+            <div class="mod-card-body">
+              <p class="mod-card-kicker">TEXTUREPROBE_P · R07-A 候选</p>
+              <h3>蕾雯穿塞丽娜独占外观（CMN_97 → 056）</h3>
+              <p>把原本只有塞丽娜才能穿的独占皮肤（露肩白上衣 + 牛仔短裤）移植给 <strong>蕾雯（内尔 / PC_020）</strong> 槽位 <code>056</code>，保留骨架贴合与物理表现。</p>
+              <ul>
+                <li>基于 R06 远景接边贴合版本，R07-A 进一步修正了上胸接合带顶点透明通道，改善肤色过渡接边。</li>
+                <li>包内同时兼容 773919 与 782063 客户端，导入即识别目标角色「蕾雯」与槽位 <code>056</code>。</li>
+                <li><strong>测试边界说明：</strong>R06 已通过实机远景测试，R07-A 为接边改进候选版，欢迎进游戏近景试穿后在社区反馈效果。</li>
+              </ul>
+              <p class="mod-card-note">包体名：<code>TextureProbe_P</code> · 如果同时放了 R06 和 R07-A，只启用其中任意一个（不要两个同时勾选）。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="setup" class="project-section guide-section" aria-labelledby="setup-title">
+        <div class="project-section-heading"><div><h2 id="setup-title">Offline MOD Manager 使用教程</h2><p>照着下面五步走就能把 MOD 挂进游戏，整个过程不碰原版游戏文件。</p></div></div>
+        <div class="guide-layout">
+          <nav class="guide-toc" aria-label="教程目录"><a href="#step-prepare">1. 准备与路径配置</a><a href="#step-import">2. 导入与排序</a><a href="#step-mount">3. 精确挂载与启动</a><a href="#step-restore">4. 还原纯净与备份</a><a href="#faq">5. 常见问题</a></nav>
+          <div class="guide-body">
+            <figure class="guide-shot">
+              <img src="/assets/mod-manager-ui.jpg" alt="Offline MOD Manager 主界面：顶部精确挂载与按钮栏、中间加载序列、右侧详情面板" width="1024" height="624" loading="lazy">
+              <figcaption>管理器主界面：顶部确认 <code>782063 · 10 Hook 就绪</code>，中间勾选需要启用的 MOD，点「应用部署」即可。</figcaption>
+            </figure>
+
+            <section id="step-prepare" class="guide-chapter" aria-labelledby="step-prepare-title">
+              <h3 id="step-prepare-title">1. 解压管理器并配置游戏路径</h3>
+              <ol>
+                <li>把 <code>Offline-Mod-Manager-v1.0.0-win-x64.zip</code> 解压到一个独立的空文件夹，双击运行里面的 <code>ModManager.exe</code>。</li>
+                <li>在左上角「目标游戏」确认选中 <strong>TFD Offline</strong>，然后点左侧导航栏的<strong>「路径与配置」</strong>：</li>
+              </ol>
+              <ul>
+                <li><strong>游戏主程序：</strong>点「选择主程序」，选中你 782063（或 773919）游戏目录下的 <code class="path-code">The First Descendant\M1\Binaries\Win64\M1-Win64-Shipping.exe</code>管理器会自动完成 10 处签名校验，校验通过后顶部会显示绿色芯片（如 <code>782063 · 10 Hook 就绪</code>）。</li>
+                <li><strong>MOD 部署目录：</strong>一般保持默认的 <code>Saved/Paks</code>（即 TFD 离线启动器所用隔离目录的 <code>Saved/Paks</code>）即可，绝不改写游戏本体目录。</li>
+                <li><strong>隔离启动入口（可选，推荐）：</strong>如果你想直接在管理器里一键启动游戏，在这里点「选择入口」，选中 TFD Offline 根目录的 <code>启动器.cmd</code>（或对应隔离启动入口）。</li>
+              </ul>
+            </section>
+
+            <section id="step-import" class="guide-chapter" aria-labelledby="step-import-title">
+              <h3 id="step-import-title">2. 导入 MOD 与调整加载顺序</h3>
+              <ol>
+                <li>点左侧回到<strong>「MOD 序列」</strong>，点击顶部<strong>「导入包/文件」</strong>，或者直接把下载好的 <code>.zip</code> / <code>.rar</code> / <code>.7z</code> 压缩包、文件夹、散装 <code>.pak / .utoc / .ucas</code> 三件套拖进管理器窗口。</li>
+                <li>在中间「加载序列」列表里，把想用的 MOD 开关打开：
+                  <ul>
+                    <li>开启 <strong>全角色兔女郎皮肤修复</strong>；</li>
+                    <li>开启 <strong>蕾雯服装 MOD（R07-A 候选）</strong>（如果以前装过 R06，请把 R06 关掉，同一个 <code>TextureProbe_P</code> 包名只开一个）。</li>
+                  </ul>
+                </li>
+                <li>列表左侧的抓手 <code>⋮⋮</code> 支持<strong>直接按住拖拽调整顺序</strong>（从上到下优先级递减），调整后会自动保存；右上角还可以在「配置方案」里新建/克隆/切换不同组合。</li>
+                <li>右侧详情面板可以查看和修改名称、分类、目标角色/槽位，也能点「更换预览图」自己配图。</li>
+              </ol>
+            </section>
+
+            <section id="step-mount" class="guide-chapter" aria-labelledby="step-mount-title">
+              <h3 id="step-mount-title">3. 选择「精确挂载」并启动游戏</h3>
+              <ol>
+                <li>在顶部控制台右侧找到挂载模式开关，确认选中<strong>「精确挂载」</strong>（三种模式区别见下方 FAQ）。</li>
+                <li>点击绿色按钮<strong>「应用部署」</strong>，管理器会把当前启用的 MOD 三件套同步到部署目录，并更新「已部署文件」数量。</li>
+                <li>配置好「隔离启动入口」后，直接点击右侧<strong>「启动游戏」</strong>即可带 MOD 启动；也可以先点「应用部署」，再去 TFD 启动器里正常启动。</li>
+              </ol>
+              <div class="guide-note"><p><strong>安全提示：</strong>如果管理器上方提示「有冲突」（例如两个 MOD 使用了相同的 <code>pak_stem</code> 包名或覆盖同一槽位），先只保留其中一个启用，再点「应用部署」。</p></div>
+            </section>
+
+            <section id="step-restore" class="guide-chapter" aria-labelledby="step-restore-title">
+              <h3 id="step-restore-title">4. 怎么一键还原成原版纯净状态？</h3>
+              <p>想临时去掉所有 MOD，或者排查游戏本体问题时，只需要点击顶部控制台的红色按钮<strong>「清空还原原装」</strong>。</p>
+              <p>管理器只会删除它自己在 <code>.mod-manager-managed.json</code> 里登记部署过的文件，你的游戏本体、个人存档和离线启动器配置完全不受影响；本地仓库里的 MOD 文件也依然保留着，下次想开再点一次「应用部署」就行。</p>
+            </section>
+
+            <section id="faq" class="guide-chapter" aria-labelledby="faq-title">
+              <h3 id="faq-title">5. 常见问题</h3>
+              <div class="project-faq">
+                <details><summary>「精确挂载」「观察」「关闭」三个模式有什么区别？<span aria-hidden="true">+</span></summary><div><p><strong>精确挂载：</strong>正常玩 MOD 时选这个，只放行管理器登记启用的 <code>.pak/.utoc/.ucas</code>。<br><strong>观察：</strong>只记录挂载日志不拦截或放行，给排错用。<br><strong>关闭：</strong>不注入挂载逻辑，只按普通方式启动。</p></div></details>
+                <details><summary>拖入 .rar 或 .7z 压缩包时提示无法解压怎么办？<span aria-hidden="true">+</span></summary><div><p><code>.zip</code> 格式由管理器原生内置支持；<code>.rar</code> 和 <code>.7z</code> 会自动调用你电脑上安装的 <code>7-Zip</code>、<code>WinRAR</code> 或 <code>UnRAR</code>。如果没有安装这些解压软件，先解压成文件夹再把文件夹拖进管理器即可。</p></div></details>
+                <details><summary>同时装了两个包名都是 TextureProbe_P 的 MOD 怎么办？<span aria-hidden="true">+</span></summary><div><p>管理器会在列表右侧的「冲突与覆盖」卡片里标出 <code>pak_stem</code> 冲突。比如 R06 和 R07-A 都是 <code>TextureProbe_P</code>，只打开你想试的那个开关，另一个关掉即可。</p></div></details>
+                <details><summary>进游戏没生效，或者客户端校验没显示就绪？<span aria-hidden="true">+</span></summary><div><p>先在「路径与配置」确认主程序指向的是适配的 <code>773919</code> 或 <code>782063</code> 客户端 <code>M1-Win64-Shipping.exe</code>，并确认先点了<strong>「应用部署」</strong>再启动游戏。如仍有异常，欢迎把报错截图和日志发到 <a class="text-link" href="https://in.fanbook.cn/ghKGXVFr" target="_blank" rel="noopener noreferrer">Fanbook 社区</a>。</p></div></details>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><div><a class="wordmark footer-wordmark" href="/">ECHO <strong>WORKS</strong></a><p>复活与创新。</p></div><div class="footer-links"><a class="text-link" href="/">首页</a><a class="text-link" href="/resources/">资源目录</a><a class="text-link" href="/projects/tfd-offline/">TFD Offline</a><a class="text-link" href="#top">返回顶部</a></div></div></footer>
+</body>
+</html>
