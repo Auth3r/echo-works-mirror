@@ -32,11 +32,11 @@
     "projects/tfd-offline/index.html": "9aa5c3ab7e8bcf6d42a6ce17771d823a05eefecfee64676b77de9b488305b034",
     "resources/gta6-larp/index.html": "43e9785e577701fe292bba3a76d4740f1062aec96943436d006f5b5491241980",
     "resources/index.html": "d44fd4f9a3de7328c502b5995cfe60a08e5f38cea594ce8a22101565e165ffc4",
+    "resources/tfd-mod-manager/Offline-Mod-Manager-v1.1.0-app-patch.zip": "1870d434aeeba04d32257271ef5b074a6fc757811b3e526e63fd199b7c1038ba",
     "resources/tfd-mod-manager/index.html": "9608b8cf8094d9d56f24de0e7458bf74102ebabfabd64f6967c200b89239ed82",
+    "resources/tfd-mod-manager/update-manifest.json": "670a5df3ad63a2db726cd77681b586438013e3e1f2814acf1ac6114fde534093",
     "styles.css": "b36f052d069b65515e6258a69e0556820b003f7bbccaab4d9a392c4aa5985edb",
     "support-model.js": "638528e5ad0237900803a3b8cf8ac0664da9a98f3665e0cd5ab22d3a8229bb09",
-    "support/index.html": "1a7ba08bec32ffdacf5e7c25839321a89560e3cdfbc7851f163d2a1e0976b16b",
-    "resources/tfd-mod-manager/update-manifest.json": "dab1986e8408bbc9542f095ebe6183f41e6aed510a9f167fa41486158766b124",
-    "resources/tfd-mod-manager/Offline-Mod-Manager-v1.1.0-app-patch.zip": "1870d434aeeba04d32257271ef5b074a6fc757811b3e526e63fd199b7c1038ba"
+    "support/index.html": "1a7ba08bec32ffdacf5e7c25839321a89560e3cdfbc7851f163d2a1e0976b16b"
   }
 }
