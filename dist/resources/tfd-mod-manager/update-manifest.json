@@ -1,0 +1,31 @@
+{
+  "schema": "omm.update-manifest.v1",
+  "version": "1.1.0",
+  "released_at": "2026-12-14T13:15:15Z",
+  "notes_zh": "新增内置一键自更新功能（echoworks.fun EdgeOne CDN + GitHub Releases 双镜像免费直连，Ed25519 签名与 SHA-256 校验，仅下载轻量程序更新包，绝不触及 data/ 用户数据，支持锁文件自动回滚与崩溃恢复）。\n包含 v1.0.1 未压缩 retoc IoStore（flags=8）挂载修复，并在关于页新增 Nexus Mods 与 GitHub Releases 快捷入口。",
+  "notes_en": "Added built-in one-click self-updater (keyless echoworks.fun EdgeOne CDN + GitHub Releases dual mirrors, Ed25519 manifest authentication & SHA-256 verification, lightweight program-only patch, zero access to user data/, transactional rollback & crash recovery).\nIncludes the v1.0.1 uncompressed retoc IoStore (flags=8) mount fix plus Nexus Mods & GitHub Releases quick links in About.",
+  "release_url": "https://github.com/Auth3r/Offline-Mod-Manager-Releases/releases/tag/v1.1.0",
+  "nexus_url": "https://www.nexusmods.com/thefirstdescendant/mods/10",
+  "app_patch": {
+    "filename": "Offline-Mod-Manager-v1.1.0-app-patch.zip",
+    "urls": [
+      "https://echoworks.fun/resources/tfd-mod-manager/Offline-Mod-Manager-v1.1.0-app-patch.zip",
+      "https://github.com/Auth3r/Offline-Mod-Manager-Releases/releases/download/v1.1.0/Offline-Mod-Manager-v1.1.0-app-patch.zip"
+    ],
+    "bytes": 1114637,
+    "sha256": "1870d434aeeba04d32257271ef5b074a6fc757811b3e526e63fd199b7c1038ba"
+  },
+  "full_zip": {
+    "filename": "Offline-Mod-Manager-v1.1.0-win-x64.zip",
+    "urls": [
+      "https://github.com/Auth3r/Offline-Mod-Manager-Releases/releases/download/v1.1.0/Offline-Mod-Manager-v1.1.0-win-x64.zip"
+    ],
+    "bytes": 61710718,
+    "sha256": "4eed0ed9c7f35c7c17f0d4ee09a6d5a8cda31f808674cd634ea77e266f1052d7"
+  },
+  "signature": {
+    "algorithm": "Ed25519",
+    "key_id": "omm-release-2026",
+    "value": "apwlQcTYLwFlZGbONYSFeegfjOpqlFGf6TmwiX0dj5ja7hCDvoBFzTi8RvAoEZpPk1oftSw9x8tAoAlsg+bsAw=="
+  }
+}
