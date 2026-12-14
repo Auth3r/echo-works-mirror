@@ -68,20 +68,20 @@
         <div class="download-layout">
           <div class="package-grid">
             <article class="download-package">
-              <h3>Offline MOD Manager v1.0.0</h3><p>Standalone mod manager with 10-hook PE verification, exact mounting, and built-in English / Chinese UI toggle.</p>
+              <h3>Offline MOD Manager v1.0.0</h3><p>Open-source standalone mod manager with 10-hook PE verification, isolated <code>Mount Hook</code>, and full English / 中文 UI.</p>
               <p class="package-filename">Offline-Mod-Manager-v1.0.0-win-x64.zip · 59.9 MB</p>
-              <a class="button button-red" href="https://discord.gg/qypbFAVKW" target="_blank" rel="noopener noreferrer">Download via Discord</a>
-              <p class="package-help">Extract and run <code>ModManager.exe</code>. GitHub Release link will be added once the repo is made public.</p>
+              <a class="button button-red" href="https://github.com/Auth3r/Offline-Mod-Manager/releases" target="_blank" rel="noopener noreferrer">GitHub Repo &amp; Releases</a>
+              <a class="button button-outline" href="https://discord.gg/qypbFAVKW" target="_blank" rel="noopener noreferrer">Get Support on Discord</a>
+              <p class="package-help">Extract and run <code>ModManager.exe</code>. Supports drag-and-drop import for .zip / .rar / .7z and pak triads.</p>
             </article>
             <article class="download-package">
-              <h3>Companion Skin Mods (2 Packs)</h3><p>Grab both skin archives from our Discord server and drag them straight into the manager window.</p>
+              <h3>Companion Skin Mods (2 Packs)</h3><p>Both skin archives are shared via our Discord server (not hosted on GitHub). Drag either ZIP straight into the manager window.</p>
               <ul class="mod-list-meta">
                 <li><strong>All-Descendant Bunny Skin Fix v2.3.0</strong><br><code>TFD-Bunny-Skin-Fix-v2.3.0.zip</code> · 43.5 MB</li>
                 <li><strong>Nell Outfit Mod (Serena CMN_97 · R07-A Candidate)</strong><br><code>蕾雯服装mod-r07a-候选.zip</code> · 5.2 MB</li>
               </ul>
-              <a class="button button-outline" href="https://discord.gg/qypbFAVKW" target="_blank" rel="noopener noreferrer">Join Discord for Mod Packs</a>
-              <a class="button button-outline" href="https://github.com/Auth3r/TFD-offline/releases" target="_blank" rel="noopener noreferrer">TFD Offline on GitHub</a>
-              <p class="package-help">Original game files are never patched; use one-click Clean Restore anytime.</p>
+              <a class="button button-outline" href="https://discord.gg/qypbFAVKW" target="_blank" rel="noopener noreferrer">Download Mod Packs in Discord</a>
+              <p class="package-help">Original game files are never patched; click <strong>Restore Clean</strong> anytime.</p>
             </article>
           </div>
           <aside class="compatibility" aria-labelledby="compatibility-title">
@@ -127,65 +127,65 @@
       </section>
 
       <section id="setup" class="project-section guide-section" aria-labelledby="setup-title">
-        <div class="project-section-heading"><div><h2 id="setup-title">How to Use Offline MOD Manager</h2><p>Five quick steps to mount mods safely without modifying your base game files. You can switch the app UI between 中文 and English in the top bar.</p></div></div>
+        <div class="project-section-heading"><div><h2 id="setup-title">How to Use Offline MOD Manager</h2><p>Five quick steps to mount mods safely without modifying your base game files. Toggle between <strong>中文</strong> and <strong>EN</strong> anytime in the top bar.</p></div></div>
         <div class="guide-layout">
-          <nav class="guide-toc" aria-label="Guide contents"><a href="#step-prepare">1. Paths &amp; Verification</a><a href="#step-import">2. Import &amp; Load Order</a><a href="#step-mount">3. Exact Mount &amp; Launch</a><a href="#step-restore">4. Clean Restore</a><a href="#faq">5. FAQ</a></nav>
+          <nav class="guide-toc" aria-label="Guide contents"><a href="#step-prepare">1. Paths &amp; Verification</a><a href="#step-import">2. Import &amp; Load Order</a><a href="#step-mount">3. Mount Hook &amp; Launch</a><a href="#step-restore">4. Restore Clean</a><a href="#faq">5. FAQ</a></nav>
           <div class="guide-body">
             <figure class="guide-shot">
-              <img src="/assets/mod-manager-ui.jpg" alt="Offline MOD Manager UI showing 782063 10-Hook ready badge, load order list, and Apply/Launch buttons" width="1024" height="624" loading="lazy">
-              <figcaption>Main workspace: verify the green <code>782063 · 10 Hook 就绪</code> badge at the top, toggle your mods in the center list, then click Apply &amp; Launch.</figcaption>
+              <img src="/assets/mod-manager-ui-en.jpg" alt="Offline MOD Manager English UI showing Target Game, MOD Order, Mount Hook, Apply &amp; Deploy, and Load Order panels" width="1024" height="624" loading="lazy">
+              <figcaption>English workspace: switch between <strong>中文 / EN</strong> at the top, toggle your mods under <strong>Load Order</strong>, select <strong>Mount Hook</strong>, then click <strong>Apply &amp; Deploy</strong> and <strong>Launch Game</strong>.</figcaption>
             </figure>
 
             <section id="step-prepare" class="guide-chapter" aria-labelledby="step-prepare-title">
               <h3 id="step-prepare-title">1. Extract &amp; Configure Game Paths</h3>
               <ol>
                 <li>Extract <code>Offline-Mod-Manager-v1.0.0-win-x64.zip</code> into an empty folder and launch <code>ModManager.exe</code>.</li>
-                <li>Ensure <strong>TFD Offline</strong> is selected in the top-left game switcher, then open <strong>路径与配置 (Paths &amp; Config)</strong> in the left sidebar:</li>
+                <li>Confirm <strong>TFD Offline</strong> is selected under <strong>Target Game</strong> in the left sidebar, then open <strong>Paths &amp; Config</strong> under <strong>Workspace</strong>:</li>
               </ol>
               <ul>
-                <li><strong>游戏主程序 (Game Executable):</strong> Click <em>选择主程序</em> and pick your 782063 (or 773919) <code class="path-code">The First Descendant\M1\Binaries\Win64\M1-Win64-Shipping.exe</code>The manager runs a 10-hook PE signature check and shows a green badge (e.g., <code>782063 · 10 Hook 就绪</code>) when ready.</li>
-                <li><strong>MOD 部署目录 (Staging Directory):</strong> Keep the default <code>Saved/Paks</code> inside your isolated user directory—it never alters the base game directory.</li>
-                <li><strong>隔离启动入口 (Isolated Launch Entry, optional):</strong> To launch directly from the manager, point this to your TFD Offline root <code>启动器.cmd</code>.</li>
+                <li><strong>Game Executable:</strong> Select your 782063 (or 773919) <code class="path-code">The First Descendant\M1\Binaries\Win64\M1-Win64-Shipping.exe</code>The manager runs a 10-hook PE signature verification and switches <strong>Client Check</strong> to ready once matched.</li>
+                <li><strong>MOD Deploy Directory:</strong> Leave the default isolated <code>UserDir/Saved/Paks</code> path as-is—your base game files are never modified.</li>
+                <li><strong>Isolated Launch Entry (optional):</strong> To launch directly from the manager, point this to your TFD Offline root <code>启动器.cmd</code>.</li>
               </ul>
             </section>
 
             <section id="step-import" class="guide-chapter" aria-labelledby="step-import-title">
-              <h3 id="step-import-title">2. Import Mods &amp; Set Load Priority</h3>
+              <h3 id="step-import-title">2. Import Mods &amp; Set Load Order</h3>
               <ol>
-                <li>Switch back to <strong>MOD 序列 (Load Order)</strong> and click <strong>导入包/文件 (Import)</strong>, or drag-and-drop any <code>.zip</code> / <code>.rar</code> / <code>.7z</code> archive, folder, or loose <code>.pak / .utoc / .ucas</code> triad straight onto the window.</li>
-                <li>Toggle on the mods you want in the center list:
+                <li>Switch back to <strong>MOD Order</strong> and click <strong>Import Pack / Files</strong> (or <strong>Import MOD</strong>), or drag-and-drop any <code>.zip</code> / <code>.rar</code> / <code>.7z</code> archive, folder, or loose <code>.pak / .utoc / .ucas</code> triad anywhere onto the window.</li>
+                <li>Toggle on the mods you want inside <strong>Load Order</strong>:
                   <ul>
-                    <li>Enable <strong>全角色兔女郎皮肤修复</strong> (Bunny Skin Fix v2.3.0);</li>
-                    <li>Enable <strong>蕾雯服装 MOD（R07-A 候选）</strong> (if R06 is also listed, leave R06 toggled off so two <code>TextureProbe_P</code> packs don’t conflict).</li>
+                    <li>Enable <strong>All-Descendant Bunny Skin Fix v2.3.0</strong> (<code>BunnySkinFix_P</code>);</li>
+                    <li>Enable <strong>Nell Outfit Mod (Serena CMN_97 · R07-A Candidate)</strong> (<code>TextureProbe_P</code>; if R06 is also imported, leave R06 toggled off so they don’t conflict).</li>
                   </ul>
                 </li>
-                <li>Drag the <code>⋮⋮</code> grip handle on the left of any row to reorder priority (top = highest priority, saved automatically). You can also save/clone multiple profiles under <strong>配置方案 (Profiles)</strong> at the top right.</li>
+                <li>Drag the <code>⋮⋮</code> handle on the left of any row to adjust load priority (<em>Top to Bottom · Higher Priority First</em>, saved automatically). Use <strong>Profile</strong> at the top right to save or clone setups, and edit metadata or preview art in <strong>MOD Details</strong> on the right.</li>
               </ol>
             </section>
 
             <section id="step-mount" class="guide-chapter" aria-labelledby="step-mount-title">
-              <h3 id="step-mount-title">3. Select Exact Mount, Apply &amp; Launch</h3>
+              <h3 id="step-mount-title">3. Select Mount Hook, Apply &amp; Launch</h3>
               <ol>
-                <li>In the top command bar, keep the mount mode set to <strong>精确挂载 (Exact Mount)</strong> so only registered enabled mods are allowed through.</li>
-                <li>Click the teal <strong>应用部署 (Apply)</strong> button to stage active mod triads into your isolated <code>Saved/Paks</code> folder.</li>
-                <li>Click <strong>启动游戏 (Launch Game)</strong> to start with hooks active (or launch via TFD Offline after applying).</li>
+                <li>In the top command bar, keep the mount mode set to <strong>Mount Hook</strong> so only registered, enabled mod paks are permitted.</li>
+                <li>Click <strong>Apply &amp; Deploy</strong> to stage active mod triads into your isolated <code>Saved/Paks</code> directory.</li>
+                <li>Click <strong>Launch Game</strong> to start with hooks active (or start via TFD Offline after deploying).</li>
               </ol>
-              <div class="guide-note"><p><strong>Conflict Check:</strong> If the right-side <em>冲突与覆盖</em> panel flags a duplicate <code>pak_stem</code> or slot conflict, disable one of the conflicting mods before clicking Apply.</p></div>
+              <div class="guide-note"><p><strong>Conflict Check:</strong> Click the <strong>Conflicts</strong> filter (or check the conflict card) before deploying—if two mods share the same <code>pak_stem</code> or slot, keep only one enabled.</p></div>
             </section>
 
             <section id="step-restore" class="guide-chapter" aria-labelledby="step-restore-title">
-              <h3 id="step-restore-title">4. One-Click Clean Restore</h3>
-              <p>To revert back to a completely vanilla state, click <strong>清空还原原装 (Clean Restore)</strong> in the top bar.</p>
-              <p>The manager only removes files tracked in its own <code>.mod-manager-managed.json</code> manifest—leaving your game install, saves, and imported mod library untouched so you can re-enable anytime.</p>
+              <h3 id="step-restore-title">4. One-Click Restore Clean</h3>
+              <p>To revert to a completely vanilla state at any time, click <strong>Restore Clean</strong> in the command bar.</p>
+              <p>The manager only removes files tracked in its own <code>.mod-manager-managed.json</code> manifest—leaving your game install, saves, and imported mod library untouched so you can re-deploy anytime.</p>
             </section>
 
             <section id="faq" class="guide-chapter" aria-labelledby="faq-title">
               <h3 id="faq-title">5. Frequently Asked Questions</h3>
               <div class="project-faq">
-                <details><summary>What is the difference between Exact Mount, Observe, and Off?<span aria-hidden="true">+</span></summary><div><p><strong>精确挂载 (Exact Mount):</strong> Normal mode for playing with mods—only allows registered enabled <code>.pak/.utoc/.ucas</code> files.<br><strong>观察 (Observe):</strong> Logs mount activity for diagnostics without modifying mount behavior.<br><strong>关闭 (Off):</strong> Launches without the mount hook.</p></div></details>
+                <details><summary>What is the difference between Mount Hook, Observe, and Off?<span aria-hidden="true">+</span></summary><div><p><strong>Mount Hook:</strong> Standard mode for playing with mods—strictly allows registered enabled <code>.pak/.utoc/.ucas</code> files.<br><strong>Observe:</strong> Logs mount calls for diagnostics without altering mount behavior.<br><strong>Off:</strong> Launches without mounting.</p></div></details>
                 <details><summary>Importing .rar or .7z archives fails<span aria-hidden="true">+</span></summary><div><p><code>.zip</code> works out of the box; <code>.rar</code> and <code>.7z</code> rely on a local installation of <code>7-Zip</code>, <code>WinRAR</code>, or <code>UnRAR</code>. If none is installed, extract the archive first and drag the extracted folder into the window.</p></div></details>
                 <details><summary>Why does it warn about a TextureProbe_P conflict?<span aria-hidden="true">+</span></summary><div><p>Both the R06 and R07-A Nell/Serena packs share the <code>TextureProbe_P</code> stem. Keep only one enabled at a time.</p></div></details>
-                <details><summary>Mods didn’t apply or client check isn’t green<span aria-hidden="true">+</span></summary><div><p>Verify <em>游戏主程序</em> points to a supported <code>773919</code> or <code>782063</code> <code>M1-Win64-Shipping.exe</code> and click <strong>应用部署 (Apply)</strong> before launching. Need help? Share screenshots and logs in our <a class="text-link" href="https://discord.gg/qypbFAVKW" target="_blank" rel="noopener noreferrer">Discord Server</a>.</p></div></details>
+                <details><summary>Mods didn’t apply or Client Check shows Unconfigured<span aria-hidden="true">+</span></summary><div><p>Open <strong>Paths &amp; Config</strong> to confirm your game executable points to a supported <code>773919</code> or <code>782063</code> <code>M1-Win64-Shipping.exe</code>, then click <strong>Apply &amp; Deploy</strong> before launching. Need help? Share screenshots and logs in our <a class="text-link" href="https://discord.gg/qypbFAVKW" target="_blank" rel="noopener noreferrer">Discord Server</a>.</p></div></details>
               </div>
             </section>
           </div>
