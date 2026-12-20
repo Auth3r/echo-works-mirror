@@ -2,6 +2,13 @@ import {PAGE_SIZE,pageOf,formatMoney} from './support-model.js';
 const $=id=>document.getElementById(id);
 const isEn=document.documentElement.lang.toLowerCase().startsWith('en');
 const formatDisplayName=raw=>isEn&&raw==='匿名'?'Anonymous':raw;
+function getSupporterTier(totalCents){
+  if(totalCents>=50000)return{cls:'tier-prism',label:isEn?'PRISM':'传奇'};
+  if(totalCents>=10000)return{cls:'tier-gold',label:isEn?'GOLD':'星耀'};
+  if(totalCents>=5000)return{cls:'tier-crimson',label:isEn?'CRIMSON':'红名'};
+  if(totalCents>=3000)return{cls:'tier-core',label:'CORE'};
+  return{cls:'tier-base',label:''};
+}
 let records=[],page=1,query='',published=false,loadFailed=false;
 function render(){
   const needle=query.trim().normalize('NFC').toLowerCase();
@@ -11,8 +18,13 @@ function render(){
     return `${shown} ${record.displayName} ${record.id}`.toLowerCase().includes(needle);
   }),current=pageOf(matches,page);page=current.page;
   const fragment=document.createDocumentFragment();for(const record of current.records){
-    const tr=document.createElement('tr'),rank=document.createElement('td');rank.className='rank-cell'+(record.rank<=3?' top-rank':'');rank.textContent=String(record.rank).padStart(2,'0');
-    const person=document.createElement('td'),name=document.createElement('div');name.className='supporter-name';name.textContent=formatDisplayName(record.displayName);const code=document.createElement('span');code.className='supporter-code';code.textContent=record.id;person.append(name,code);
+    const tier=getSupporterTier(record.totalCents);
+    const tr=document.createElement('tr');if(tier.cls!=='tier-base')tr.className=`row-${tier.cls}`;
+    const rank=document.createElement('td');rank.className='rank-cell'+(record.rank<=3?' top-rank':'');rank.textContent=String(record.rank).padStart(2,'0');
+    const person=document.createElement('td'),name=document.createElement('div');name.className=`supporter-name ${tier.cls}`;
+    const nameText=document.createElement('span');nameText.className='name-text';nameText.textContent=formatDisplayName(record.displayName);name.append(nameText);
+    if(tier.label){const badge=document.createElement('span');badge.className=`tier-badge badge-${tier.cls}`;badge.textContent=tier.label;name.append(badge);}
+    const code=document.createElement('span');code.className='supporter-code';code.textContent=record.id;person.append(name,code);
     const amount=document.createElement('td');amount.className='amount-cell';amount.textContent=formatMoney(record.totalCents);tr.append(rank,person,amount);fragment.append(tr);
   }
   $('supporter-rows').replaceChildren(fragment);$('empty-state').hidden=matches.length>0;

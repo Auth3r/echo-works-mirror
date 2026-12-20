@@ -15,3 +15,34 @@
 @media(max-width:480px){.header-inner nav{display:none}.header-actions{margin-left:auto;gap:6px}.login-button{margin-left:0}.lang-switch{height:33px;min-width:36px;padding:0 8px;font-size:11px}.hero-art{left:0;width:125%;opacity:.8}.hero-art img{object-position:68% 0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 .claim-dialog{width:550px;max-width:min(550px,calc(100% - 28px))}.claim-dialog>p{margin-bottom:20px}.field-label{display:block;font-size:14px;color:#d5d4de;margin:18px 0 8px}.field-label span{font-size:12px;color:#838794;margin-left:5px}.claim-dialog select,.claim-dialog textarea{display:block;width:100%;border:1px solid #414550;border-radius:2px;background:#10131a;color:#dedee6;font:inherit;font-size:14px;line-height:1.8;padding:10px 12px}.claim-dialog select{min-height:43px}.claim-dialog textarea{resize:vertical}.claim-dialog textarea::placeholder{color:#747987}.evidence-zone{border:1px dashed #53515b;border-radius:2px;background:#10131a;padding:14px}.claim-dialog .evidence-zone textarea{border:0;background:transparent;min-height:96px;resize:none;padding:7px 3px;font-size:14px}.evidence-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #2b2e38;padding-top:10px;margin-top:7px}.file-picker{position:relative;font-size:13px;color:#d6d5df;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.file-picker:focus-within{outline:2px solid var(--red);outline-offset:5px}.evidence-controls>span{font-size:11px;color:#747987}.evidence-preview img{display:block;max-height:220px;max-width:100%;width:auto;margin:auto;object-fit:contain}.evidence-file-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}.evidence-file-row>span{font-size:12px;color:#8d91a0;overflow-wrap:anywhere}.evidence-file-row .text-link{font-size:12px;flex-shrink:0}.field-help{font-size:12px;color:#8c909e;margin-top:9px;line-height:1.8}.claim-status{font-size:12px;line-height:1.85;color:#bca1a7;margin:16px 0}.claim-dialog form>.button{width:100%}.claim-dialog .button:disabled{border-color:#38323b;background:#30262c;color:#82737b}
+
+/* Tiered Supporter IDs (炫彩 ID) */
+@keyframes ew-shimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.tier-legend{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;padding:0 0 14px;font-size:12px;color:#8f93a3}
+.tier-legend-item{display:inline-flex;align-items:center;gap:7px;letter-spacing:.02em}
+.tier-legend-item b{color:#cfd2dc;font-family:Bahnschrift,sans-serif;font-weight:600}
+.legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot-core{background:#66e0cf;box-shadow:0 0 8px #66e0cf80}
+.dot-crimson{background:#ff4f67;box-shadow:0 0 8px #ff4f6799}
+.dot-gold{background:linear-gradient(120deg,#ffd479,#ff9c7a);box-shadow:0 0 9px #ffd47999}
+.dot-prism{background:linear-gradient(120deg,#ff85c0,#ffd98a,#6ff7e8,#96b5ff,#ff85c0);background-size:260% 260%;animation:ew-shimmer 4s ease infinite;box-shadow:0 0 10px #96b5ff99}
+
+.ledger tbody tr.row-tier-prism{background:linear-gradient(90deg,#1f1526 0%,#121a24 45%,#0000 100%)}
+.ledger tbody tr.row-tier-prism td:first-child{box-shadow:inset 3px 0 #c79bff}
+.ledger tbody tr.row-tier-gold{background:linear-gradient(90deg,#211911 0%,#0000 72%)}
+.ledger tbody tr.row-tier-gold td:first-child{box-shadow:inset 3px 0 #f4be63}
+.ledger tbody tr.row-tier-crimson{background:linear-gradient(90deg,#221216 0%,#0000 65%)}
+.ledger tbody tr.row-tier-crimson td:first-child{box-shadow:inset 3px 0 #f0485e}
+.ledger tbody tr.row-tier-core td:first-child{box-shadow:inset 2px 0 #4fd1c580}
+
+.supporter-name.tier-prism .name-text{font-weight:700;background:linear-gradient(110deg,#ff8cc8 0%,#ffe08a 26%,#6ef5e6 52%,#9bb7ff 78%,#ff8cc8 100%);background-size:260% 260%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ew-shimmer 4.5s ease-in-out infinite;filter:drop-shadow(0 0 10px #b99dff4d)}
+.supporter-name.tier-gold .name-text{font-weight:650;background:linear-gradient(110deg,#ffcf70 0%,#fff2c6 45%,#ff9673 90%,#ffcf70 100%);background-size:220% 220%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ew-shimmer 5.5s ease-in-out infinite;filter:drop-shadow(0 0 8px #f5b95f38)}
+.supporter-name.tier-crimson .name-text{font-weight:600;color:#ff6074;text-shadow:0 0 12px #ff3e554d}
+.supporter-name.tier-core .name-text{font-weight:500;color:#7de6d8}
+
+.tier-badge{font-size:10px;line-height:1;padding:3px 6px;border-radius:2px;letter-spacing:.06em;font-family:Bahnschrift,"Microsoft YaHei",sans-serif;font-weight:600;text-transform:uppercase;vertical-align:middle}
+.badge-tier-prism{color:#ffe9a8;background:linear-gradient(110deg,#6e2d6e99,#2b5a7899,#7d4b1899);border:1px solid #d4a6ff73;box-shadow:0 0 10px #9c8cff33}
+.badge-tier-gold{color:#ffd985;background:#402a1099;border:1px solid #f4be6366}
+.badge-tier-crimson{color:#ff8f9c;background:#3e151d99;border:1px solid #ff4f6766}
+.badge-tier-core{color:#81e6d9;background:#10353499;border:1px solid #4fd1c555}
+@media(prefers-reduced-motion:reduce){.dot-prism,.supporter-name.tier-prism .name-text,.supporter-name.tier-gold .name-text{animation:none}}

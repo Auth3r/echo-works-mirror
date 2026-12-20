@@ -64,6 +64,12 @@
           <div class="ledger-mode"><span class="mode-marker" aria-hidden="true"></span>All-Time Total<span class="data-badge" id="published-date">Loading</span></div>
           <div class="ledger-actions"><label class="search-label"><span class="sr-only">Search display name or ID</span><input type="search" id="supporter-search" placeholder="Search name or ID" autocomplete="off" maxlength="80"></label></div>
         </div>
+        <div class="tier-legend" aria-label="Supporter ID tier legend">
+          <span class="tier-legend-item"><span class="legend-dot dot-core"></span><b>¥30+</b> CORE</span>
+          <span class="tier-legend-item"><span class="legend-dot dot-crimson"></span><b>¥50+</b> Crimson</span>
+          <span class="tier-legend-item"><span class="legend-dot dot-gold"></span><b>¥100+</b> Gold Shimmer</span>
+          <span class="tier-legend-item"><span class="legend-dot dot-prism"></span><b>¥500+</b> Prism Legend</span>
+        </div>
         <div class="ledger" aria-label="All-time supporter leaderboard">
           <table><caption class="sr-only">Supporters ranked by cumulative historical amount; other currencies are converted and recorded in CNY after verification.</caption><thead><tr><th scope="col" class="rank-col">Rank</th><th scope="col">Supporter</th><th scope="col" class="amount-col">All-Time Total <span> / CNY</span></th></tr></thead><tbody id="supporter-rows"></tbody></table>
           <div class="empty-state" id="empty-state" hidden><p>No matching display name or ID found.</p><button class="text-link" id="empty-reset" type="button">Show Full List</button></div>
