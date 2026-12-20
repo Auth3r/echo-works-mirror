@@ -56,7 +56,7 @@
         <p class="project-byline">第一后裔 · 工具与外观 MOD</p>
         <h1 id="project-title">Offline <span>MOD Manager</span></h1>
         <p class="project-hero-statement">独立挂载、一键还原，不改游戏本体文件。</p>
-        <p class="project-hero-note">适配 TFD Offline 773919 / 782063 · 附兔女郎修复与蕾雯移植皮肤</p>
+        <p class="project-hero-note">重要：新版管理器 v1.1.1 需搭配 TFD-Offline v0.7.3+ 新启动器使用 · 附兔女郎修复与蕾雯移植皮肤</p>
       </div>
     </section>
 
@@ -64,16 +64,17 @@
 
     <div class="container project-content">
       <section id="download" class="project-section download-section" aria-labelledby="download-title">
-        <div class="project-section-heading"><div><h2 id="download-title">Offline MOD Manager 与配套 MOD</h2><p><strong>管理器 v1.1.0</strong><span class="metadata-separator">·</span>适配 773919 / 782063<span class="metadata-separator">·</span>更新于 2026.12.14</p></div><a class="text-link" href="https://github.com/Auth3r/Offline-Mod-Manager-Releases/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">GitHub 发布页</a></div>
+        <div class="project-section-heading"><div><h2 id="download-title">Offline MOD Manager 与配套 MOD</h2><p><strong>管理器 v1.1.1</strong><span class="metadata-separator">·</span>搭配 TFD-Offline v0.7.3+（适配 786341 / 785335 / 782063 / 773919）<span class="metadata-separator">·</span>更新于 2026.12.20</p></div><a class="text-link" href="https://github.com/Auth3r/Offline-Mod-Manager-Releases/releases/tag/v1.1.1" target="_blank" rel="noopener noreferrer">GitHub 发布页</a></div>
+        <div class="guide-note" style="margin:0 0 24px"><p><strong>重要搭配提示：新版 Offline MOD Manager v1.1.1 需搭配新版 TFD-Offline v0.7.3 及以上启动器使用。</strong>v0.7.3 启动器根目录随附 <code>mod-mount-profiles.json</code>，在管理器中选择对应启动器目录后即可自动读取最新挂载配置——今后游戏小版本更新只需更新启动器，无需再反复更新 MOD 管理器。<a class="text-link" href="/projects/tfd-offline/">前往下载 TFD-Offline v0.7.3 →</a></p></div>
         <div class="download-layout">
           <div class="package-grid">
             <article class="download-package">
-              <h3>Offline MOD Manager v1.1.0</h3><p>独立离线 MOD 管理器（新增内置一键自更新与 Ed25519 签名校验，兼容压缩/未压缩 <code>retoc</code> IoStore 包，支持界面 <code>中文 / EN</code> 切换）。</p>
-              <p class="package-filename">Offline-Mod-Manager-v1.1.0-win-x64.zip</p>
-              <a class="button button-red" href="https://github.com/Auth3r/Offline-Mod-Manager-Releases/releases/download/v1.1.0/Offline-Mod-Manager-v1.1.0-win-x64.zip" target="_blank" rel="noopener noreferrer">GitHub 下载 v1.1.0 <span>61.7 MB</span></a>
+              <h3>Offline MOD Manager v1.1.1</h3><p>支持自动读取启动器自带 <code>mod-mount-profiles.json</code>（跟着启动器内核走），解除整包 SHA-256 死锁并保留 10/10 Hook 签名保护，内置补充 <code>785335</code> 配置，纯启动（<code>off</code>）模式不再拦截；支持一键自更新与 <code>中文 / EN</code> 切换。</p>
+              <p class="package-filename">Offline-Mod-Manager-v1.1.1-win-x64.zip</p>
+              <a class="button button-red" href="https://github.com/Auth3r/Offline-Mod-Manager-Releases/releases/download/v1.1.1/Offline-Mod-Manager-v1.1.1-win-x64.zip" target="_blank" rel="noopener noreferrer">GitHub 下载 v1.1.1 <span>61.7 MB</span></a>
               <a class="button button-outline" href="https://www.nexusmods.com/thefirstdescendant/mods/10" target="_blank" rel="noopener noreferrer">Nexus Mods 页面 <span>mods/10</span></a>
               <a class="button button-outline" href="https://pan.quark.cn/s/cca072fdb470?pwd=SG6g" target="_blank" rel="noopener noreferrer">夸克网盘分流 <span>提取码 SG6g</span></a>
-              <p class="package-help">解压后运行 <code>ModManager.exe</code>；从 v1.1.0 起支持软件内「关于 → 软件更新」一键增量更新（仅约 1 MB），绝不触及用户 <code>data/</code>。</p>
+              <p class="package-help">从 v1.1.0 可直接在软件内一键增量更新（仅约 1.1 MB），保留全部本地 MOD 与配置方案；全新使用请下载完整包解压后运行 <code>ModManager.exe</code>。</p>
             </article>
             <article class="download-package">
               <h3>配套两款皮肤 MOD</h3><p>兔女郎皮肤修复已更新至 <strong>v3.1.0</strong> 并上架 Nexus Mods（同时提供 108 KB 高画质极简版 v3.0.0），拖入管理器即可导入。</p>
@@ -89,7 +90,7 @@
           </div>
           <aside class="compatibility" aria-labelledby="compatibility-title">
             <h3 id="compatibility-title">适配与隔离说明</h3>
-            <dl><div><dt>运行平台</dt><dd>Windows x64</dd></div><div><dt>支持客户端</dt><dd>773919 / 782063</dd></div><div><dt>MOD 格式</dt><dd>.pak / .utoc / .ucas</dd></div><div><dt>部署目录</dt><dd>UserDir/Saved/Paks</dd></div></dl>
+            <dl><div><dt>运行平台</dt><dd>Windows x64</dd></div><div><dt>推荐启动器</dt><dd>TFD-Offline v0.7.3+</dd></div><div><dt>支持客户端</dt><dd>786341 / 785335 / 782063 / 773919</dd></div><div><dt>MOD 格式</dt><dd>.pak / .utoc / .ucas</dd></div><div><dt>部署目录</dt><dd>UserDir/Saved/Paks</dd></div></dl>
             <p>管理器只读写 <code>.mod-manager-managed.json</code> 登记的托管文件，卸载时不会误删其他文件，也不会修改游戏本体。</p>
           </aside>
         </div>

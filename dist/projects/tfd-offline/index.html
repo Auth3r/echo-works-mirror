@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0d12">
-  <meta name="description" content="TFD Offline v0.7.2 稳定版（适配 1.4.12 / 786341）版本说明、GitHub 下载，以及安装、存档和常见问题指南。">
+  <meta name="description" content="TFD Offline v0.7.3 稳定版（适配 1.4.12 / 786341）版本说明、GitHub 下载，新增自动迁移游戏设置、着色器缓存与 mod-mount-profiles.json（配合 MOD 管理器 v1.1.1）。">
   <title>TFD Offline · 版本说明与下载 — Echo Works</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="zh-CN" href="https://echoworks.fun/projects/tfd-offline/">
@@ -42,14 +42,14 @@
 
     <div class="container project-content">
       <section id="download" class="project-section download-section" aria-labelledby="download-title">
-        <div class="project-section-heading"><div><h2 id="download-title">下载 TFD Offline</h2><p><strong>v0.7.2 稳定版</strong><span class="metadata-separator">·</span>适配 1.4.12 / 786341<span class="metadata-separator">·</span>Build20261219.1<span class="metadata-separator">·</span>发布于 2026.12.19</p></div><a class="text-link" href="https://github.com/Auth3r/TFD-offline/releases/tag/v0.7.2" target="_blank" rel="noopener noreferrer">GitHub 发布页</a></div>
+        <div class="project-section-heading"><div><h2 id="download-title">下载 TFD Offline</h2><p><strong>v0.7.3 稳定版</strong><span class="metadata-separator">·</span>适配 1.4.12 / 786341<span class="metadata-separator">·</span>Steam Build 27471502<span class="metadata-separator">·</span>发布于 2026.12.20</p></div><a class="text-link" href="https://github.com/Auth3r/TFD-offline/releases/tag/v0.7.3" target="_blank" rel="noopener noreferrer">GitHub 发布页</a></div>
         <div class="download-layout">
           <div class="package-grid">
             <article class="download-package">
-              <h3>独立完整包（GitHub）</h3><p>解压到非系统受保护的新文件夹后运行启动器。</p>
-              <p class="package-filename">TFD-Offline-786341-v0.7.2.zip</p>
-              <a class="button button-red" href="https://github.com/Auth3r/TFD-offline/releases/download/v0.7.2/TFD-Offline-786341-v0.7.2.zip" data-release-asset="full">GitHub 下载完整包 <span>168.0 MB</span></a>
-              <p class="package-help">从 v0.7.1 及更早版本升级请解压到新文件夹并复制旧存档与配置；从 v0.7.2 起支持程序内同级一键升级。</p>
+              <h3>独立完整包（GitHub）</h3><p>解压到非系统受保护的新文件夹后启动 <code>app\bin\GPW.Client.exe</code>。</p>
+              <p class="package-filename">TFD-Offline-786341-v0.7.3.zip</p>
+              <a class="button button-red" href="https://github.com/Auth3r/TFD-offline/releases/download/v0.7.3/TFD-Offline-786341-v0.7.3.zip" data-release-asset="full">GitHub 下载完整包 <span>168.0 MB</span></a>
+              <p class="package-help">从 v0.7.2 可直接在线一键升级（自动迁移存档、设置与着色器缓存）；本版随附 <code>mod-mount-profiles.json</code>，请搭配 <strong>Offline MOD Manager v1.1.1</strong> 使用。</p>
             </article>
             <article class="download-package">
               <h3>国内网盘下载</h3><p>GitHub 下载不方便时，直接从下方网盘获取完整包。</p>
@@ -64,16 +64,16 @@
             <p>下载仅含离线程序。游戏本体请从 Steam 正版渠道获取，并在设置里选择 786341 独立副本与存档目录。</p>
           </aside>
         </div>
-        <div class="download-extras"><p>仍在使用 1.4.11（782063）旧版客户端？<a class="text-link" href="https://github.com/Auth3r/TFD-offline/releases/tag/v0.7.0" target="_blank" rel="noopener noreferrer">前往 v0.7.0 稳定版</a></p><a class="text-link" href="https://github.com/Auth3r/TFD-offline/releases/download/v0.7.2/TFD-Offline-786341-v0.7.2.zip.sha256" target="_blank" rel="noopener noreferrer">文件校验值 (SHA256)</a></div>
+        <div class="download-extras"><p>需要搭配新版 MOD 管理器？<a class="text-link" href="/resources/tfd-mod-manager/">前往 Offline MOD Manager v1.1.1</a></p><a class="text-link" href="https://github.com/Auth3r/TFD-offline/releases/download/v0.7.3/TFD-Offline-786341-v0.7.3.zip.sha256" target="_blank" rel="noopener noreferrer">文件校验值 (SHA256)</a></div>
       </section>
 
       <section id="release-notes" class="project-section" aria-labelledby="release-notes-title">
-        <div class="project-section-heading"><div><h2 id="release-notes-title">这个版本改了什么</h2><p>v0.7.2 稳定版汇总 <code>0.7.2-preview.1</code>（对应游戏 1.4.12 / 786341）的测试修复，并新增稳定版弹窗提醒与跨游戏版本同级一键升级。</p></div></div>
+        <div class="project-section-heading"><div><h2 id="release-notes-title">这个版本改了什么</h2><p>v0.7.3 稳定版（对应游戏 1.4.12 / <code>786341</code> / Steam Build <code>27471502</code>）新增游戏设置与着色器缓存自动迁移，并随包附带 <code>mod-mount-profiles.json</code>，配合 <strong>MOD 管理器 v1.1.1</strong> 实现挂载配置跟随内核自动同步。</p></div></div>
         <div class="release-columns">
-          <div><h3>启动器与玩法修复</h3><ul><li><strong>仅稳定版弹窗提醒</strong>：启动器现会自动检查 GitHub Releases，并且只对 <code>stable</code> 稳定版弹窗提醒（自动跳过测试版/预览版），支持稍后、跳过此版本和一键操作按钮。</li><li><strong>跨游戏版本同级一键升级</strong>：更新完整包不再需要覆盖旧目录，启动器自动下载新 <code>.zip</code>、校验 SHA-256、在上一级解压新文件夹并自动复制旧存档与配置，旧版文件夹原样保留作备份。</li><li><strong>冰霜少女（<code>653000004</code>）与熔岩要塞（<code>653000008</code>）战力门槛</strong>：<code>RequiredCombatPower.Type == 1</code> 硬拦截收窄为仅公开匹配生效；私人/单人入场不再因战力不足拦截，并正确保存当前战力（<code>1310</code> / <code>3300</code>）。</li><li><strong>临界点配置保存与区间奖励（<code>11501</code> / <code>11505</code>）</strong>：分离结构校验与点数上限校验以恢复正常保存；移除默认已解锁的区间 <code>I</code>（<code>index=0</code>）的多余 <code>first_cleared</code> 校验，可正常领取一次（重复领仍返回 <code>7</code>）；区间 <code>II–VI</code> 仍须通关并达到对应点数解锁。</li><li><strong>新红武「雷鸣」（<code>MW_1005_CrashOfThunder</code>）染色修复</strong>：在 <code>content-catalog.sqlite3</code> 补入默认皮肤映射 <code>Skin_Default_MeleeWeapon_05</code>（<code>282359005</code>）。</li><li><strong>仓库存放导致同伴自动分解失效修复</strong>：排序与分解前按 <code>WareHouseType</code> 严格隔离背包与仓库装备，不再因仓库物品导致同伴自动分解失败。</li><li><strong>舰桥疑似区行动任务奖励与每日挑战修复</strong>：修正 <code>SelectedFellowTid</code> 宝箱权重读取与货币加成；修正 <code>786341</code> 每日目标覆盖值，解决卡在完成线不结算并在登录同步时幂等补结算。</li></ul></div>
-          <div><h3>更新说明与注意事项</h3><ul><li><strong>全新安装</strong>：下载 <code>TFD-Offline-786341-v0.7.2.zip</code>，解压到非系统受保护目录后运行启动器。</li><li><strong>从 <code>v0.7.2-preview.1</code>（同 786341）升级</strong>：兼容升级至 <code>v0.7.2</code> 稳定版。</li><li><strong>从 <code>v0.7.1</code> 及更早版本（跨游戏客户端版本）升级</strong>：旧版启动器尚未内置新的同级一键升级功能，请解压到<strong>新文件夹</strong>，并手动复制旧存档与配置（<code>data/launcher/saves/</code>、<code>data/launcher/launcher-accounts.sqlite3</code>、<code>config/runtime.local.xml</code>、<code>data/desktop/settings.xml</code>）。从 <code>v0.7.2</code> 起，后续稳定版即可直接在启动器内一键升级。</li><li><strong>文件校验</strong>：<code>176,175,283</code> bytes（约 168 MB），SHA-256 <code>840943654f6c6f282a002bbb8d4cd6f7d4444af0211fdf15013d277eb06f0046</code>。</li><li><strong>说明</strong>：使用第三方 GM 修改器导致的异常或存档损坏不在支持范围内；后续 preview 测试版仅在核心群发布。</li></ul></div>
+          <div><h3>本次更新内容</h3><ul><li><strong>自动迁移游戏内设置（不再重新调画面）</strong>：一键便携升级（<code>PortableUpgrader</code>）现在会自动将旧版账号目录下的 <code>Saved\Config\Windows\</code>（含 <code>GameUserSettings.ini</code>、<code>Engine.ini</code> 等）以及 <code>Saved\SaveGames\</code> 安全复制到新版本；旧目录全程只读，原存档与配置不会被覆盖或删除。</li><li><strong>自动迁移着色器缓存（更新后秒进游戏）</strong>：同步迁移隔离环境下的 UE 管道状态缓存（<code>Saved\M1_PCD3D_SM6.upipelinecache</code>）与显卡/D3D 驱动着色器缓存（<code>AMD\DxcCache</code>、<code>AMD\DxCache</code>、<code>D3DSCache</code>、<code>NVIDIA\DXCache</code>、<code>NVIDIA\GLCache</code>、<code>Intel\ShaderCache</code>）。采用跳过占用文件的容错复制策略，驱动锁定部分缓存也不会中断升级。</li><li><strong>启动器自带 <code>mod-mount-profiles.json</code>（MOD 管理器跟随内核走）</strong>：安装包根目录随附 <code>786341</code>（Build <code>27471502</code>）的 10 处 Hook RVA 与 16 字节特征签名。<strong>请搭配新版 Offline MOD Manager v1.1.1 使用</strong>，选择启动器目录即可自动识别对应版本的挂载配置，今后小版本更新无需反复更新 MOD 管理器。</li></ul></div>
+          <div><h3>升级方式与校验信息</h3><ul><li><strong>从 v0.7.2 在线升级</strong>：直接打开启动器，在自动弹出的更新提示中点击升级，系统会解压至同级新文件夹并自动迁移存档、授权信息、游戏内设置与着色器缓存。</li><li><strong>手动解压</strong>：下载 <code>TFD-Offline-786341-v0.7.3.zip</code>，解压至独立文件夹后启动 <code>app\bin\GPW.Client.exe</code>。</li><li><strong>MOD 管理器配套提示</strong>：使用 <code>Offline MOD Manager v1.1.1</code> 时，请务必搭配 <code>TFD-Offline v0.7.3</code> 及以上启动器，在管理器中选择对应启动器目录即可自动加载 <code>mod-mount-profiles.json</code>。</li><li><strong>文件校验</strong>：<code>176,178,686</code> bytes（约 168.0 MB），SHA-256 <code>8825cc1086730ca0b1cf4eb54b597ece03ba6e2c5601b40887124c8def4dce22</code>；程序本体 <code>app\bin\GPW.Client.exe</code>（SHA-256 <code>c6260d8ec6dd3f8690af83b5cc9c35ecc5904b84a48708d65ec37188d7041b00</code>）。</li></ul></div>
         </div>
-        <p class="project-source-note">具体改动与验证范围见 <a class="text-link" href="https://github.com/Auth3r/TFD-offline/releases/tag/v0.7.2" target="_blank" rel="noopener noreferrer">v0.7.2 发布说明</a>、<a class="text-link" href="https://github.com/Auth3r/TFD-offline/releases/tag/v0.7.0" target="_blank" rel="noopener noreferrer">v0.7.0 稳定版</a> 与 <a class="text-link" href="https://github.com/Auth3r/TFD-offline/releases" target="_blank" rel="noopener noreferrer">全部发布版本</a>。</p>
+        <p class="project-source-note">具体改动与历史版本见 <a class="text-link" href="https://github.com/Auth3r/TFD-offline/releases/tag/v0.7.3" target="_blank" rel="noopener noreferrer">v0.7.3 发布说明</a>、<a class="text-link" href="https://github.com/Auth3r/TFD-offline/releases/tag/v0.7.2" target="_blank" rel="noopener noreferrer">v0.7.2 稳定版</a> 与 <a class="text-link" href="https://github.com/Auth3r/TFD-offline/releases" target="_blank" rel="noopener noreferrer">全部发布版本</a>。</p>
       </section>
 
       <section id="guide" class="project-section guide-section" aria-labelledby="guide-title">
