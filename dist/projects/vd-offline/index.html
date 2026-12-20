@@ -48,7 +48,7 @@
       </div>
     </section>
 
-    <nav class="project-section-nav" aria-label="VD 页面导航"><div class="container"><a href="#download">下载</a><a href="#preview">实机预览</a><a href="#status">功能与已知问题</a><a href="#guide">目录与说明</a></div></nav>
+    <nav class="project-section-nav" aria-label="VD 页面导航"><div class="container"><a href="#download">下载</a><a href="#preview">实机预览</a><a href="#status">功能与已知问题</a><a href="#guide">安装与说明</a></div></nav>
 
     <div class="container project-content">
       <section id="download" class="project-section download-section" aria-labelledby="download-title">
@@ -122,12 +122,43 @@
       </section>
 
       <section id="guide" class="project-section guide-section" aria-labelledby="guide-title">
-        <div class="project-section-heading"><div><h2 id="guide-title">目录结构与开发者说明</h2><p>拉取仓库后按以下目录结构运行与排查。</p></div></div>
+        <div class="project-section-heading"><div><h2 id="guide-title">安装与启动说明（无需图形界面）</h2><p>已修复路径写死问题，服务端放哪都行，自动查找 <code>Vindictus.exe</code>。</p></div></div>
         <div class="guide-layout">
-          <nav class="guide-toc" aria-label="说明目录"><a href="#dirs">目录说明</a><a href="#dev">开发者日志</a></nav>
+          <nav class="guide-toc" aria-label="说明目录"><a href="#requirements">1. 环境要求</a><a href="#placement">2. 目录放置与自动查找</a><a href="#launch">3. 配置与启动</a><a href="#dirs">4. 目录说明</a><a href="#dev">5. 开发者日志</a></nav>
           <div class="guide-body">
+            <section id="requirements" class="guide-chapter" aria-labelledby="requirements-title">
+              <h3 id="requirements-title">1. 环境要求</h3>
+              <ul>
+                <li><strong>Python 3.11+</strong>（安装时勾选 <code>Add Python to PATH</code>）</li>
+                <li><strong>Windows Debugging Tools / WinDbg</strong>（系统需能找到 <code>cdbX64.exe</code> 或 <code>cdb.exe</code>）</li>
+                <li><strong>对应版本的 Vindictus: Defying Fate Demo 本体</strong>（本仓库不含游戏本体）</li>
+              </ul>
+            </section>
+            <section id="placement" class="guide-chapter" aria-labelledby="placement-title">
+              <h3 id="placement-title">2. 文件夹放哪里？</h3>
+              <p><strong>放哪都行，不用强行塞进游戏本体目录里</strong>——最推荐放在游戏根目录<strong>旁边</strong>（同级目录）：</p>
+              <pre class="feedback-template">D:\Games\
+├── Vindictus Defying Fate Demo\   ← 游戏本体
+└── VD-Offline\                    ← 本服务端文件夹</pre>
+              <p><code>launch_vd_offline.py</code> 会按以下顺序<strong>自动查找 <code>Vindictus.exe</code></strong>：</p>
+              <ol>
+                <li>命令行参数 <code>--game-exe "完整路径\Vindictus.exe"</code></li>
+                <li>环境变量 <code>VD_GAME_EXE</code></li>
+                <li>根目录下的 <code>config.local.json</code>（可选）：<pre class="feedback-template">{ "game_exe": "D:\\Games\\Vindictus Defying Fate Demo\\Vindictus\\Binaries\\Win64\\Vindictus.exe" }</pre></li>
+                <li>同级或上级目录下的 <code>Vindictus/Binaries/Win64/Vindictus.exe</code></li>
+                <li>各盘符根目录及常见 Steam 库路径下的 <code>Vindictus Defying Fate Demo</code></li>
+              </ol>
+            </section>
+            <section id="launch" class="guide-chapter" aria-labelledby="launch-title">
+              <h3 id="launch-title">3. 检查配置并一键启动</h3>
+              <ul>
+                <li>确保游戏目录下的 <code>Vindictus/Config/UserGame.ini</code> 指向本地服务端端口 <code>127.0.0.1:27080</code>。</li>
+                <li>双击根目录的 <strong><code>启动VD离线版.bat</code></strong>，或在命令行运行：</li>
+              </ul>
+              <pre class="feedback-template">python launch_vd_offline.py</pre>
+            </section>
             <section id="dirs" class="guide-chapter" aria-labelledby="dirs-title">
-              <h3 id="dirs-title">目录说明</h3>
+              <h3 id="dirs-title">4. 目录说明</h3>
               <ul>
                 <li><code>vd_server/</code>：独立离线服务端核心逻辑与最小兼容数据表（<code>vd_server/data/</code>）。</li>
                 <li><code>tools/</code>：服务端依赖的编解码模块。</li>
@@ -135,7 +166,7 @@
               </ul>
             </section>
             <section id="dev" class="guide-chapter" aria-labelledby="dev-title">
-              <h3 id="dev-title">开发者抓包日志</h3>
+              <h3 id="dev-title">5. 开发者抓包日志</h3>
               <p>详细封包抓包日志（<code>rpc_captured</code>）默认关闭，本地排查时可临时设置环境变量：</p>
               <pre class="feedback-template">$env:VD_CAPTURE_RPC = "1"</pre>
               <div class="guide-note"><p><strong>边界声明：</strong>本仓库<strong>不含</strong>任何游戏本体二进制、逆向内存 dump、个人存档或私钥。请勿向陌生渠道购买任何收费整合包。</p></div>

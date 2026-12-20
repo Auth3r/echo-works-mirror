@@ -48,7 +48,7 @@
       </div>
     </section>
 
-    <nav class="project-section-nav" aria-label="Page sections"><div class="container"><a href="#download">Source &amp; Repo</a><a href="#preview">Screenshots</a><a href="#status">Status &amp; Known Issues</a><a href="#guide">Structure &amp; Dev Notes</a></div></nav>
+    <nav class="project-section-nav" aria-label="Page sections"><div class="container"><a href="#download">Source &amp; Repo</a><a href="#preview">Screenshots</a><a href="#status">Status &amp; Known Issues</a><a href="#guide">Install &amp; Notes</a></div></nav>
 
     <div class="container project-content">
       <section id="download" class="project-section download-section" aria-labelledby="download-title">
@@ -122,12 +122,43 @@
       </section>
 
       <section id="guide" class="project-section guide-section" aria-labelledby="guide-title">
-        <div class="project-section-heading"><div><h2 id="guide-title">Repository Structure &amp; Developer Notes</h2><p>Overview of the standalone offline server layout and optional debug logging.</p></div></div>
+        <div class="project-section-heading"><div><h2 id="guide-title">Installation &amp; Launch Guide (CLI)</h2><p>Hardcoded paths have been removed — place the server anywhere and it auto-discovers <code>Vindictus.exe</code>.</p></div></div>
         <div class="guide-layout">
-          <nav class="guide-toc" aria-label="Contents"><a href="#dirs">Directory Layout</a><a href="#dev">Debug Logging</a></nav>
+          <nav class="guide-toc" aria-label="Contents"><a href="#requirements">1. Requirements</a><a href="#placement">2. Placement &amp; Auto-Discovery</a><a href="#launch">3. Config &amp; Launch</a><a href="#dirs">4. Directory Layout</a><a href="#dev">5. Debug Logging</a></nav>
           <div class="guide-body">
+            <section id="requirements" class="guide-chapter" aria-labelledby="requirements-title">
+              <h3 id="requirements-title">1. Requirements</h3>
+              <ul>
+                <li><strong>Python 3.11+</strong> (check <code>Add Python to PATH</code> during install)</li>
+                <li><strong>Windows Debugging Tools / WinDbg</strong> (<code>cdbX64.exe</code> or <code>cdb.exe</code> must be discoverable)</li>
+                <li><strong>Matching Vindictus: Defying Fate Demo client</strong> (not included in this repository)</li>
+              </ul>
+            </section>
+            <section id="placement" class="guide-chapter" aria-labelledby="placement-title">
+              <h3 id="placement-title">2. Where to Place the Folder</h3>
+              <p><strong>Anywhere works — no need to copy it inside the game folder.</strong> Placing it next to the game root is recommended:</p>
+              <pre class="feedback-template">D:\Games\
+├── Vindictus Defying Fate Demo\   ← Game client
+└── VD-Offline\                    ← Local server folder</pre>
+              <p><code>launch_vd_offline.py</code> automatically locates <code>Vindictus.exe</code> in this order:</p>
+              <ol>
+                <li>CLI flag <code>--game-exe "full\path\to\Vindictus.exe"</code></li>
+                <li>Environment variable <code>VD_GAME_EXE</code></li>
+                <li>Optional <code>config.local.json</code> in the repo root:<pre class="feedback-template">{ "game_exe": "D:\\Games\\Vindictus Defying Fate Demo\\Vindictus\\Binaries\\Win64\\Vindictus.exe" }</pre></li>
+                <li>Sibling or parent <code>Vindictus/Binaries/Win64/Vindictus.exe</code></li>
+                <li>Drive roots and common Steam library folders containing <code>Vindictus Defying Fate Demo</code></li>
+              </ol>
+            </section>
+            <section id="launch" class="guide-chapter" aria-labelledby="launch-title">
+              <h3 id="launch-title">3. Check Config &amp; Launch</h3>
+              <ul>
+                <li>Verify that <code>Vindictus/Config/UserGame.ini</code> points to the local server at <code>127.0.0.1:27080</code>.</li>
+                <li>Double-click <strong><code>启动VD离线版.bat</code></strong> in the repo root, or run:</li>
+              </ul>
+              <pre class="feedback-template">python launch_vd_offline.py</pre>
+            </section>
             <section id="dirs" class="guide-chapter" aria-labelledby="dirs-title">
-              <h3 id="dirs-title">Directory Layout</h3>
+              <h3 id="dirs-title">4. Directory Layout</h3>
               <ul>
                 <li><code>vd_server/</code>: Standalone offline server core logic and minimal compatible data tables (<code>vd_server/data/</code>).</li>
                 <li><code>tools/</code>: Encoding/decoding modules required by the server.</li>
@@ -135,7 +166,7 @@
               </ul>
             </section>
             <section id="dev" class="guide-chapter" aria-labelledby="dev-title">
-              <h3 id="dev-title">Packet Capture Logging</h3>
+              <h3 id="dev-title">5. Packet Capture Logging</h3>
               <p>Verbose packet capture logging (<code>rpc_captured</code>) is disabled by default. To enable it during local debugging:</p>
               <pre class="feedback-template">$env:VD_CAPTURE_RPC = "1"</pre>
               <div class="guide-note"><p><strong>Repository Boundary:</strong> No game client binaries, memory dumps, personal saves, or private keys are included in this repository.</p></div>
