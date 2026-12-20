@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN" class="project-document">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="VD-Offline（洛奇英雄传：反抗命运 Demo Preview）独立本地离线服务端抢鲜预览版：功能进展、已知问题、实机截图、GitHub 开源仓库与网盘下载。">
+  <title>VD-Offline · 洛奇英雄传：反抗命运离线预览 — Echo Works</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="zh-CN" href="https://echoworks.fun/projects/vd-offline/">
+  <link rel="alternate" hreflang="en" href="https://echoworks.fun/en/projects/vd-offline/">
+  <link rel="alternate" hreflang="x-default" href="https://echoworks.fun/projects/vd-offline/">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/project.css">
+  <style>
+    .project-hero-art img{object-position:center 28%}
+    .vd-shots-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+    .vd-shot-card{border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
+    .vd-shot-art{aspect-ratio:16/9;overflow:hidden;background:#0d1016;border-bottom:1px solid var(--line)}
+    .vd-shot-art img{width:100%;height:100%;object-fit:cover;display:block}
+    .vd-shot-body{padding:16px 18px}
+    .vd-shot-body h3{font-size:16px;font-weight:600;line-height:1.45}
+    .vd-shot-body p{font-size:13px;color:#9da6b8;line-height:1.75;margin-top:6px}
+    @media(max-width:860px){.vd-shots-grid{grid-template-columns:1fr}}
+  </style>
+  <link rel="stylesheet" href="/motion.css">
+  <script type="module" src="/motion.js"></script>
+</head>
+<body id="top" class="project-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="/" aria-label="Echo Works 首页"><span class="wordmark-symbol" aria-hidden="true"><b></b><b></b><b></b></span><span>ECHO <strong>WORKS</strong></span></a>
+      <nav aria-label="主导航"><a href="/">首页</a><a href="/#projects">项目</a><a href="/resources/">资源目录</a></nav>
+      <div class="header-actions"><a class="login-button project-support-link" href="/support/">支持与鸣谢</a><a class="lang-switch" href="/en/projects/vd-offline/" lang="en" hreflang="en" aria-label="Switch to English">EN</a></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="project-hero" aria-labelledby="project-title">
+      <div class="project-hero-art"><img src="/assets/vd-fiona.jpg" alt="洛奇英雄传：反抗命运 官方宣传图（菲欧纳）" width="1438" height="810" fetchpriority="high"></div>
+      <div class="container project-hero-content">
+        <nav class="breadcrumbs" aria-label="当前位置"><a href="/resources/">资源目录</a><span aria-hidden="true">/</span><span>VD-Offline</span></nav>
+        <p class="project-byline">洛奇英雄传：反抗命运 · 独立离线服务端</p>
+        <h1 id="project-title">VD <span>Offline</span></h1>
+        <p class="project-hero-statement">免费开源的本地离线抢鲜预览版，等待 2027-01-07 Beta 后持续跟进。</p>
+        <p class="project-hero-note">Demo Preview · 严禁倒卖 · 不含且不修改游戏本体</p>
+      </div>
+    </section>
+
+    <nav class="project-section-nav" aria-label="VD 页面导航"><div class="container"><a href="#download">下载</a><a href="#preview">实机预览</a><a href="#status">功能与已知问题</a><a href="#guide">目录与说明</a></div></nav>
+
+    <div class="container project-content">
+      <section id="download" class="project-section download-section" aria-labelledby="download-title">
+        <div class="project-section-heading"><div><h2 id="download-title">获取 VD-Offline</h2><p><strong>Demo Preview</strong><span class="metadata-separator">·</span>Vindictus: Defying Fate<span class="metadata-separator">·</span>更新于 2026.12.20</p></div><a class="text-link" href="https://github.com/Auth3r/VD-Offline" target="_blank" rel="noopener noreferrer">GitHub 开源仓库</a></div>
+        <div class="download-layout">
+          <div class="package-grid">
+            <article class="download-package">
+              <h3>独立离线服务端（GitHub）</h3><p>仅包含独立离线服务端与启动器源码，不包含且不修改任何游戏本体文件。</p>
+              <p class="package-filename">github.com/Auth3r/VD-Offline</p>
+              <a class="button button-red" href="https://github.com/Auth3r/VD-Offline" target="_blank" rel="noopener noreferrer">前往 GitHub 仓库 <span>开源源码</span></a>
+              <p class="package-help">免费开源 · 严禁倒卖。如果你是从闲鱼 / 淘宝等渠道付费购得本服务端，请立即申请退款。</p>
+            </article>
+            <article class="download-package">
+              <h3>Alpha 测试资源（网盘）</h3><p>「洛奇英雄传：反抗命运 Alpha 测试」网盘分享，供本地测试与研究。</p>
+              <a class="button button-outline" href="https://pan.quark.cn/s/441dc49a8378?pwd=KGLy" target="_blank" rel="noopener noreferrer">夸克网盘下载 <span>提取码 KGLy</span></a>
+              <a class="button button-outline" href="https://pan.baidu.com/s/1tSZuU2PESFByQhJg-YGZWQ?pwd=GPUP" target="_blank" rel="noopener noreferrer">百度网盘下载 <span>提取码 GPUP</span></a>
+              <p class="package-help">链接已附带提取码；若需手动输入，按按钮标注填写即可。后续将在 2027-01-07 Beta 测试后继续跟进更新。</p>
+            </article>
+          </div>
+          <aside class="compatibility" aria-labelledby="compatibility-title">
+            <h3 id="compatibility-title">当前范围</h3>
+            <dl><div><dt>运行平台</dt><dd>Windows x64</dd></div><div><dt>适配阶段</dt><dd>Demo Preview</dd></div><div><dt>后续计划</dt><dd>2027-01-07 Beta</dd></div><div><dt>授权说明</dt><dd>免费开源</dd></div></dl>
+            <p>仓库不含任何游戏本体二进制、逆向内存 dump、个人存档或私钥。</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="preview" class="project-section" aria-labelledby="preview-title">
+        <div class="project-section-heading"><div><h2 id="preview-title">实机预览</h2><p>Demo Preview 当前已打通主城、副本、造型室 419 件服装与默认 8 个表情道具。</p></div></div>
+        <div class="vd-shots-grid">
+          <article class="vd-shot-card">
+            <div class="vd-shot-art"><img src="/assets/vd-wardrobe.jpg" alt="VD-Offline 造型室实机截图，展示服装解锁列表" width="1024" height="576" loading="lazy"></div>
+            <div class="vd-shot-body"><h3>造型室 419 件服装解锁</h3><p>完整解锁 419 件服装与官方默认配色表，四职业默认主手武器自动装备兜底。</p></div>
+          </article>
+          <article class="vd-shot-card">
+            <div class="vd-shot-art"><img src="/assets/vd-emote.jpg" alt="VD-Offline 主城表情动作实机截图" width="1024" height="576" loading="lazy"></div>
+            <div class="vd-shot-body"><h3>主城交互与默认表情</h3><p>独立本地登录进入主城，默认 8 个表情道具开号即领。</p></div>
+          </article>
+          <article class="vd-shot-card">
+            <div class="vd-shot-art"><img src="/assets/vd-dungeon.jpg" alt="VD-Offline 副本实机截图" width="1024" height="576" loading="lazy"></div>
+            <div class="vd-shot-body"><h3>副本推进与掉落结算</h3><p>打怪结算与官方 <code>DT_RewardData</code> 掉落表对齐，支持营地传送与篝火休息。</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="status" class="project-section" aria-labelledby="status-title">
+        <div class="project-section-heading"><div><h2 id="status-title">当前进展与已知问题</h2><p>本版为抢鲜预览版（Demo Preview），功能与限制均如实列出，等待 2027-01-07 Beta 版后继续跟进更新。</p></div></div>
+        <div class="release-columns">
+          <div>
+            <h3>当前已打通功能</h3>
+            <ul>
+              <li><strong>本地登录与主线推进</strong>：独立本地登录、进主城 / 进副本 / 主线流程推进。</li>
+              <li><strong>掉落与结算对齐</strong>：打怪结算与官方 <code>DT_RewardData</code> 掉落表对齐（已移除测试药水 <code>20101002</code>）。</li>
+              <li><strong>等级与技能点成长</strong>：账号等级曲线（Lv1–20）、属性成长与技能点（Perk）加成。</li>
+              <li><strong>血瓶上限加成</strong>：血瓶（Flovian Flask）上限技能加成即时生效。</li>
+              <li><strong>外观与武器兜底</strong>：419 件服装解锁与官方默认配色表；四职业默认主手武器自动装备兜底。</li>
+              <li><strong>营地与表情</strong>：营地传送（跨图 / 图内）与篝火休息；默认 8 个表情道具开号即领。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>已知问题（Demo Preview）</h3>
+            <ul>
+              <li><strong>营地篝火模型状态</strong>：地图传送与休息正常，但传回已激活营地时，场景内的 3D 篝火本体仍可能显示可重新激活（不影响功能）。</li>
+              <li><strong>拍照模式左下角 8 格表情</strong>：因预设写入触发客户端空指针崩溃（<code>0xd637ff</code>），本版主动保持 <code>vd_gesture_presets</code> 为空以确保稳定。</li>
+              <li><strong>卡布兰战利品（Battle Pass）</strong>：打开仍会触发客户端空指针闪退（<code>0xc3014b</code>）。</li>
+              <li><strong>搭档系统 &amp; 铁匠铺</strong>：搭档实时出现 / 装备显示仍在排查；铁匠铺制造与强化尚未推进到对应主线阶段。</li>
+            </ul>
+          </div>
+        </div>
+        <p class="project-source-note">完整源码与后续提交见 <a class="text-link" href="https://github.com/Auth3r/VD-Offline" target="_blank" rel="noopener noreferrer">Auth3r/VD-Offline</a>，问题反馈与交流欢迎加入 <a class="text-link" href="https://in.fanbook.cn/ghKGXVFr" target="_blank" rel="noopener noreferrer">Fanbook 社区</a>。</p>
+      </section>
+
+      <section id="guide" class="project-section guide-section" aria-labelledby="guide-title">
+        <div class="project-section-heading"><div><h2 id="guide-title">目录结构与开发者说明</h2><p>拉取仓库后按以下目录结构运行与排查。</p></div></div>
+        <div class="guide-layout">
+          <nav class="guide-toc" aria-label="说明目录"><a href="#dirs">目录说明</a><a href="#dev">开发者日志</a></nav>
+          <div class="guide-body">
+            <section id="dirs" class="guide-chapter" aria-labelledby="dirs-title">
+              <h3 id="dirs-title">目录说明</h3>
+              <ul>
+                <li><code>vd_server/</code>：独立离线服务端核心逻辑与最小兼容数据表（<code>vd_server/data/</code>）。</li>
+                <li><code>tools/</code>：服务端依赖的编解码模块。</li>
+                <li><code>launch_vd_offline.py</code> / <code>启动VD离线版.bat</code>：本地启动器。</li>
+              </ul>
+            </section>
+            <section id="dev" class="guide-chapter" aria-labelledby="dev-title">
+              <h3 id="dev-title">开发者抓包日志</h3>
+              <p>详细封包抓包日志（<code>rpc_captured</code>）默认关闭，本地排查时可临时设置环境变量：</p>
+              <pre class="feedback-template">$env:VD_CAPTURE_RPC = "1"</pre>
+              <div class="guide-note"><p><strong>边界声明：</strong>本仓库<strong>不含</strong>任何游戏本体二进制、逆向内存 dump、个人存档或私钥。请勿向陌生渠道购买任何收费整合包。</p></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-about" aria-labelledby="about-title"><div><h2 id="about-title">关于这个项目</h2><p>VD-Offline 由 Echo Works / Auth3r 维护，仅包含独立离线服务端与启动器源码。</p><p class="project-source-note">玩家研究项目，与游戏官方无关。免费开源，严禁倒卖或收费捆绑。</p></div><a class="button button-outline" href="/support/">支持与鸣谢</a></section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><div><a class="wordmark footer-wordmark" href="/">ECHO <strong>WORKS</strong></a><p>复活与创新。</p></div><div class="footer-links"><a class="text-link" href="/">首页</a><a class="text-link" href="/resources/">资源目录</a><a class="text-link" href="https://github.com/Auth3r/VD-Offline" target="_blank" rel="noopener noreferrer">项目仓库</a><a class="text-link" href="#top">返回顶部</a></div></div></footer>
+</body>
+</html>
